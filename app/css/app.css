@@ -18,6 +18,10 @@ body {
   background-attachment: fixed;
 }
 
+body:has(#mobile-nav:not([hidden])) {
+  overflow: hidden;
+}
+
 /* ── Dark theme (default) ──────────────────────────────────────────────────── */
 html,
 html[data-theme="dark"] {
