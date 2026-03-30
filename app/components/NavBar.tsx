@@ -4,10 +4,9 @@
  */
 import { useState } from 'react';
 import { GITHUB_USERNAME, LINKEDIN_SLUG, NAME } from '~/load-context';
-import { GitHubIcon, LinkedInIcon } from '~/components/icons';
+import { GitHub, LinkedIn, Menu, X } from '~/components/icons';
 import { ThemeToggle } from '~/components/ThemeToggle';
 import { Link } from 'react-router';
-import { Menu, X } from 'lucide-react';
 /** Anchor links for each page section. */
 const NAV_LINKS = [
   { label: 'Hero' },
@@ -57,7 +56,7 @@ export function NavBar() {
                 aria-label='GitHub'
                 className='text-[var(--color-muted)] transition-all hover:text-[var(--color-accent)] hover:drop-shadow-[0_0_6px_rgba(0,212,255,0.5)]'
               >
-                <GitHubIcon />
+                <GitHub />
               </Link>
             )}
             {LINKEDIN_SLUG && (
@@ -68,7 +67,7 @@ export function NavBar() {
                 aria-label='LinkedIn'
                 className='text-[var(--color-muted)] transition-all hover:text-[var(--color-accent)] hover:drop-shadow-[0_0_6px_rgba(0,212,255,0.5)]'
               >
-                <LinkedInIcon />
+                <LinkedIn />
               </Link>
             )}
             <span className='h-4 w-px bg-[var(--color-muted)]/40' aria-hidden='true' />
@@ -117,7 +116,7 @@ export function NavBar() {
               className='text-[var(--color-muted)] transition-all hover:text-[var(--color-accent)] hover:drop-shadow-[0_0_6px_rgba(0,212,255,0.5)]'
               onClick={() => setMenuOpen(false)}
             >
-              <GitHubIcon />
+              <GitHub />
             </Link>
           )}
           {LINKEDIN_SLUG && (
@@ -129,10 +128,10 @@ export function NavBar() {
               className='text-[var(--color-muted)] transition-all hover:text-[var(--color-accent)] hover:drop-shadow-[0_0_6px_rgba(0,212,255,0.5)]'
               onClick={() => setMenuOpen(false)}
             >
-              <LinkedInIcon />
+              <LinkedIn />
             </Link>
           )}
-          <ThemeToggle className='h-7 w-7' />
+          <ThemeToggle />
         </div>
       </nav>
     </>

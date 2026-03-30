@@ -5,7 +5,7 @@
 import { motion } from 'framer-motion';
 import { GITHUB_USERNAME, NAME, LINKEDIN_SLUG } from '~/load-context';
 import { fadeUpVariants, staggerContainer } from '~/lib/animations';
-import { GitHubIcon, LinkedInIcon } from '~/components/icons';
+import { GitHub, LinkedIn } from '~/components/icons';
 import { Link } from 'react-router';
 
 export function Hero() {
@@ -62,7 +62,7 @@ export function Hero() {
               aria-label='GitHub'
               className='inline-flex items-center gap-2 rounded-md border border-[var(--color-accent)] px-5 py-2.5 text-sm font-medium text-[var(--color-accent)] shadow-[0_2px_8px_rgba(0,212,255,0.2)] transition-all hover:bg-[var(--color-accent)] hover:text-[var(--color-bg)] hover:shadow-[0_2px_14px_rgba(0,212,255,0.45)]'
             >
-              <GitHubIcon />
+              <GitHub />
               GitHub
             </Link>
           )}
@@ -74,7 +74,7 @@ export function Hero() {
               aria-label='LinkedIn'
               className='inline-flex items-center gap-2 rounded-md border border-[var(--color-muted)] px-5 py-2.5 text-sm font-medium text-[var(--color-muted)] shadow-[0_2px_8px_rgba(74,85,104,0.2)] transition-all hover:border-[var(--color-text)] hover:text-[var(--color-text)] hover:shadow-[0_2px_14px_rgba(226,232,240,0.2)]'
             >
-              <LinkedInIcon />
+              <LinkedIn />
               LinkedIn
             </Link>
           )}
