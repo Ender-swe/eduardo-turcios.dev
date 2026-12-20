@@ -23,6 +23,10 @@
 ::selection { background: #ffac7b; color: var(--night); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 6px; }
 button, summary { cursor: pointer; }
+button, .button {
+  -webkit-user-select: none;
+  user-select: none;
+}
 a, button { transition: color .2s, background-color .2s, border-color .2s, transform .2s; }
 a:hover, button:hover { color: var(--accent); }
 .wrap { width: min(85%, 90rem); margin-inline: auto; }
@@ -148,14 +152,30 @@ a:hover, button:hover { color: var(--accent); }
   align-items: center;
 }
 .hero-copy { width: fit-content; }
+.hero-copy .intro, .hero-copy .actions, .hero-base {
+  animation: hero-enter .6s cubic-bezier(.22, 1, .36, 1) backwards;
+}
+.hero-copy .intro { animation-delay: .46s; }
+.hero-copy .actions { animation-delay: .56s; }
+.hero-base { animation-delay: .66s; }
+@keyframes hero-enter {
+  from { opacity: 0; transform: translateY(1rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
 .eyebrow {
   display: flex;
+  width: fit-content;
+  animation: terminal-reveal .46s steps(20) backwards;
   align-items: center;
   gap: .9rem;
   color: var(--accent);
   font: 650 clamp(.875rem, 1.06vw, 1.125rem)/1.25 var(--font-mono);
   letter-spacing: .135em;
   text-transform: uppercase;
+}
+@keyframes terminal-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
 }
 .eyebrow .pixel { width: 1.5em; height: 1.5em; }
 .hero-copy h1 {
@@ -165,14 +185,58 @@ a:hover, button:hover { color: var(--accent); }
   letter-spacing: -.062em;
   margin: clamp(1.05rem, 2.5vh, 1.8rem) 0 0 -.055em;
 }
-.hero-copy h1 span { display: block; }
-.hero-copy h1 span::after {
+.name-line, .name-line > span { display: block; }
+.name-line:last-child > span { animation-delay: .24s; }
+.name-line > span {
+  transform-origin: left bottom;
+  animation: name-reveal .85s cubic-bezier(.2, .85, .22, 1) .1s backwards;
+}
+@keyframes name-reveal {
+  from {
+    clip-path: inset(-.1em -.1em 100%);
+    transform: translateY(100%) rotate(5deg);
+    color: var(--accent);
+  }
+  to {
+    clip-path: inset(-.1em -.1em -.3em);
+    transform: translateY(0) rotate(0);
+    color: var(--white);
+  }
+}
+.name-line:last-child > span::after {
   content: "";
   display: inline-block;
   width: .132em;
   height: .132em;
   margin-inline-start: .083em;
   background: var(--accent);
+  animation: pixel-land .48s .78s backwards, pixel-hop 24s ease-in-out 24s infinite;
+}
+@keyframes pixel-land {
+  0% { opacity: 0; transform: translateY(-.6em) rotate(-90deg); }
+  25% { opacity: 1; }
+  60%, 100% { transform: translateY(0) rotate(0); }
+  78% { transform: translateY(-.08em); }
+}
+
+/* Each effect runs for the first 5% (1.2s) of its 24s cycle. */
+.name-line { animation: sunset-wave 24s ease-in-out 8s infinite; }
+.name-line:last-child { animation-delay: 8.18s; }
+@keyframes sunset-wave {
+  0%, 5%, 100% { color: var(--white); translate: 0; }
+  2% { color: #ffb48a; translate: 0 -.065em; }
+}
+.hero-copy h1 { animation: neon-echo 24s ease-in-out 16s infinite; }
+@keyframes neon-echo {
+  0%, 5%, 100% { text-shadow: 0 0 transparent, 0 0 transparent; }
+  1.75% { text-shadow: -.05em 0 #ff825c, .05em 0 #9984ff; }
+  3.5% { text-shadow: .025em 0 #ff825c, -.025em 0 #9984ff; }
+}
+@keyframes pixel-hop {
+  0%, 5%, 100% { translate: 0; rotate: 0deg; box-shadow: none; }
+  2% { translate: 0 -.48em; rotate: 90deg; box-shadow: 0 0 .15em var(--accent); }
+  3.5% { translate: 0; rotate: 0deg; }
+  4.25% { translate: 0 -.08em; }
 }
 .intro {
   color: #e0dfed;

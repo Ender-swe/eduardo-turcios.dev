@@ -55,7 +55,10 @@ export function Hero({ profile }: { profile: Profile }) {
       <div className="wrap hero-inner">
         <div className="hero-copy">
           <p className="eyebrow"><Pixel icon="terminal" /> Software engineer</p>
-          <h1>{firstName} <span>{rest.join(" ")}</span></h1>
+          <h1>
+            <span className="name-line"><span>{firstName}</span></span>{" "}
+            <span className="name-line"><span>{rest.join(" ")}</span></span>
+          </h1>
           <p className="intro">
             Full-stack developer and Marine Corps veteran building web apps with React, TypeScript, and .NET.
           </p>
