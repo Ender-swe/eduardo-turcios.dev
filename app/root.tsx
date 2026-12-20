@@ -16,6 +16,8 @@ import {
 import type { Route } from "./+types/root";
 import "./css/app.css";
 import "./css/fonts.css";
+import { SoundToggle } from "~/components/SoundToggle";
+import { ThemeToggle } from "~/components/ThemeToggle";
 import { NavBar } from "~/components/NavBar";
 
 export const links: Route.LinksFunction = () => [
@@ -99,6 +101,10 @@ export default function App() {
     <>
       <a className="skip" href="#main">Skip to content</a>
       <NavBar />
+      <div className="floating-controls">
+        <SoundToggle />
+        <ThemeToggle />
+      </div>
       <Outlet />
     </>
   );

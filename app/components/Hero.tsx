@@ -5,7 +5,6 @@
 import { useEffect, useState } from "react";
 import type { Profile } from "~/load-context";
 import { GitHubIcon, LinkedInIcon, MailIcon, Pixel } from "./Icons";
-import { SoundToggle } from "./SoundToggle";
 
 function HoustonTime() {
   const [time, setTime] = useState("");
@@ -73,7 +72,6 @@ export function Hero({ profile }: { profile: Profile }) {
           <SocialLinks profile={profile} />
           <HoustonTime />
           <a href="#projects" aria-label="Scroll to projects" className="scroll-link"><Pixel icon="scroll" /></a>
-          <SoundToggle />
         </div>
       </div>
     </section>

@@ -110,7 +110,7 @@ export function SoundToggle() {
       data-playing={playing}
     >
       <span className="wave" aria-hidden="true"><i /><i /><i /><i /><i /></span>
-      {playing ? "Sound on" : enabled ? "Play sound" : "Sound off"}
+      <span className="sr-only">{playing ? "Sound on" : enabled ? "Play sound" : "Sound off"}</span>
     </button>
   );
 }

@@ -5,6 +5,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
 import { MemoryRouter } from "react-router";
+import App from "~/root";
 import { ThemeContext } from "~/context/theme";
 import { NavBar } from "./NavBar";
 
@@ -19,12 +20,12 @@ describe("NavBar", () => {
     render(
       <MemoryRouter>
         <ThemeContext.Provider value={{ theme: "light", toggle }}>
-          <NavBar />
+          <App />
         </ThemeContext.Provider>
       </MemoryRouter>
     );
     const themeButton = screen.getByRole("button", { name: "Switch to dark mode" });
-    expect(screen.getByRole("navigation")).not.toContainElement(themeButton);
+    expect(screen.getByRole("banner")).not.toContainElement(themeButton);
     fireEvent.click(themeButton);
     expect(toggle).toHaveBeenCalledOnce();
     expect(screen.getByRole("button", { name: "Toggle navigation" })).toHaveAttribute("aria-expanded", "false");

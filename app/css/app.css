@@ -173,14 +173,18 @@ a:hover, button:hover { color: var(--accent); }
   backdrop-filter: blur(12px);
 }
 .button:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-3px); }
-.nav-actions {
-  grid-area: 1 / 3;
-  justify-self: end;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
+.floating-controls {
+  position: fixed;
+  right: calc(1rem + env(safe-area-inset-right));
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 5;
+  display: grid;
+  gap: .625rem;
 }
-.theme-toggle {
+.floating-controls button {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 16px #06071a33;
   display: grid;
   place-items: center;
   width: 2.75rem;
@@ -190,8 +194,10 @@ a:hover, button:hover { color: var(--accent); }
 .theme-toggle svg { grid-area: 1 / 1; width: 1.35rem; height: 1.35rem; transition: transform .35s, opacity .2s; }
 .theme-toggle .moon, [data-theme="light"] .theme-toggle .sun { opacity: 0; transform: rotate(-75deg) scale(.4); }
 [data-theme="light"] .theme-toggle .moon { opacity: 1; transform: none; }
-.theme-toggle:hover { background: #ffffff38; }
+.floating-controls button:hover { border-color: var(--accent); }
 .contact-link {
+  grid-area: 1 / 3;
+  justify-self: end;
   min-height: 2.75rem;
   padding: 0 1.3rem;
   border-color: #ffffff66;
@@ -340,7 +346,7 @@ a:hover, button:hover { color: var(--accent); }
 .socials { display: inline-flex; gap: 1.4rem; align-items: center; }
 .socials a, .repository { padding-block: .5rem; }
 .socials a:hover { transform: translateY(-3px); }
-.sound, .location {
+.location {
   display: flex;
   gap: .65rem;
   align-items: center;
@@ -350,8 +356,8 @@ a:hover, button:hover { color: var(--accent); }
 .location .pixel { color: var(--accent); width: 1rem; height: 1rem; }
 .location span { color: #bdbace; }
 .location span::before { content: "·"; margin-right: .65rem; }
-.sound { margin-left: auto; padding-block: .8rem; gap: .8rem; }
-.wave { display: flex; gap: 3px; align-items: center; height: 1.3rem; color: var(--accent); }
+.wave { display: flex; gap: 2px; align-items: center; height: 1.3rem; }
+.sound[data-playing="true"] { color: var(--accent); }
 .wave i { width: 3px; height: 30%; background: currentColor; }
 .wave i:nth-child(2) { height: 65%; animation-delay: -.2s; }
 .wave i:nth-child(3) { height: 100%; animation-delay: -.5s; }
@@ -535,7 +541,6 @@ section article > p, .job-summary, .credential, .project > p, .detail .story {
 }
 @media (max-width: 950px) {
   #nav { gap: 1.4rem; }
-  .nav-actions { gap: .5rem; }
   .hero-copy h1 { font-size: 9vw; }
   .intro { max-width: 42vw; }
   .button { padding-inline: 1.1rem; }
@@ -565,8 +570,7 @@ section article > p, .job-summary, .credential, .project > p, .detail .story {
   .wrap { width: calc(100% - clamp(2.5rem, 12vw, 5.5rem)); }
   .nav-row, .solid .nav-row { display: flex; gap: 1.1rem; height: var(--nav-height); }
   .brand svg { width: 2.8rem; height: auto; }
-  .nav-actions { margin-left: auto; gap: .65rem; }
-  .contact-link { min-height: 2.4rem; padding: 0 1rem; font-size: .9rem; }
+  .contact-link { margin-left: auto; min-height: 2.4rem; padding: 0 1rem; font-size: .9rem; }
   .menu-toggle { display: grid; width: 2.6rem; height: 2.75rem; align-content: center; justify-content: center; gap: .45rem; margin-right: -.45rem; }
   .menu-toggle span { width: 1.55rem; height: 2px; background: currentColor; transition: transform .2s; }
   .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(.29rem) rotate(45deg); }
@@ -586,7 +590,6 @@ section article > p, .job-summary, .credential, .project > p, .detail .story {
   .sky::after { background: linear-gradient(180deg, #0e102c, #0e102c99 13%, transparent 33%, transparent 71%, #090a1afe 99%); }
   .hero-base { bottom: max(1.15rem, env(safe-area-inset-bottom)); }
   .location { display: none; }
-  .sound { font-size: .8125rem; }
   .constellation .pixel:nth-child(1) { top: 46%; left: 88%; }
   .constellation .pixel:nth-child(2) { left: 81%; top: 22%; }
   .constellation .pixel:nth-child(3) { top: 11%; left: 38%; }

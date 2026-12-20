@@ -50,9 +50,8 @@ describe("Hero", () => {
     expect(screen.getByRole("link", { name: "Email" })).toHaveAttribute("href", `mailto:${profile.email}`);
   });
 
-  it("shows local time in Houston and omits music controls without Web Audio", async () => {
+  it("shows local time in Houston", async () => {
     render(<Hero profile={profile} />);
     expect(await screen.findByText(/\d+:\d\d (AM|PM)/i)).toBeVisible();
-    expect(screen.queryByRole("button", { name: /sound/i })).toBeNull();
   });
 });

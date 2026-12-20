@@ -2,7 +2,6 @@
  * @copyright 2026 Eduardo Turcios. All rights reserved.
  * Unauthorized use, reproduction, or distribution of this file is strictly prohibited.
  */
-import { ThemeToggle } from "./ThemeToggle";
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router";
 import { Monogram, Pixel } from "./Icons";
@@ -71,12 +70,9 @@ export function NavBar() {
         <a href="/#hero" aria-label="Eduardo Turcios home" className="brand" onClick={close}>
           <Monogram />
         </a>
-        <div className="nav-actions">
-          <ThemeToggle />
-          <a className="button contact-link" href="/#contact" onClick={close}>
-            <Pixel icon="mail" />Contact
-          </a>
-        </div>
+        <a className="button contact-link" href="/#contact" onClick={close}>
+          <Pixel icon="mail" />Contact
+        </a>
         <button
           ref={toggle}
           className="menu-toggle"

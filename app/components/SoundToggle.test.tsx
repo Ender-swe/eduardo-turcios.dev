@@ -4,6 +4,12 @@ import { SoundToggle } from "./SoundToggle";
 
 afterEach(() => vi.unstubAllGlobals());
 
+it("hides the sound control without Web Audio", () => {
+  vi.stubGlobal("AudioContext", undefined);
+  const { container } = render(<SoundToggle />);
+  expect(container).toBeEmptyDOMElement();
+});
+
 function mockAudio(state: "running" | "suspended") {
   const context = Object.assign(new EventTarget(), {
     state,
