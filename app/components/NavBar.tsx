@@ -4,7 +4,7 @@
  */
 import { ThemeToggle } from "./ThemeToggle";
 import { useEffect, useRef, useState } from "react";
-import { Link, useLocation } from "react-router";
+import { useLocation } from "react-router";
 import { Monogram, Pixel } from "./Icons";
 
 const sections = [
@@ -68,12 +68,12 @@ export function NavBar() {
       }}
     >
       <div className="wrap nav-row">
-        <Link to="/#hero" aria-label="Eduardo Turcios home" className="brand" onClick={close}>
+        <a href="/#hero" aria-label="Eduardo Turcios home" className="brand" onClick={close}>
           <Monogram />
-        </Link>
-        <Link className="button contact-link" to="/#contact" onClick={close}>
+        </a>
+        <a className="button contact-link" href="/#contact" onClick={close}>
           <Pixel icon="mail" />Contact
-        </Link>
+        </a>
         <button
           ref={toggle}
           className="menu-toggle"
@@ -90,9 +90,9 @@ export function NavBar() {
         )}
         <nav id="nav" className={open ? "open" : ""} aria-label="Main">
           {sections.map(({ id, label }) => (
-            <Link key={id} aria-current={current === id ? "location" : undefined} to={`/#${id}`} onClick={close}>
+            <a key={id} aria-current={current === id ? "location" : undefined} href={`/#${id}`} onClick={close}>
               {label}
-            </Link>
+            </a>
           ))}
           <ThemeToggle />
         </nav>

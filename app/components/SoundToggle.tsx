@@ -1,4 +1,4 @@
-import { createContext, type ReactNode, useContext, useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 // A quiet, looping electric-piano progression. Schedule with the audio clock
 // so the notes stay in time even when animation frames are slow.
@@ -48,8 +48,7 @@ function playSkyline(context: AudioContext) {
   };
 }
 
-function useAmbientMusic() {
-  const audio = useRef<AudioContext | null>(null);
+export function SoundToggle() {
   const [enabled, setEnabled] = useState(true);
   const [playing, setPlaying] = useState(false);
   const [supported, setSupported] = useState(true);
@@ -62,17 +61,12 @@ function useAmbientMusic() {
     if (!enabled) return;
 
     const context = new AudioContext();
-    audio.current = context;
     let stop: (() => void) | undefined;
 
     // Browsers can leave resume() pending until a user gesture.
     function resume(event?: Event) {
       if (event?.target instanceof Element && event.target.closest(".sound")) return;
-      if (context.state !== "running" && context.state !== "closed") void context.resume().catch(() => {});
-    }
-
-    function onVisibilityChange() {
-      if (!document.hidden) resume();
+      if (context.state === "suspended") void context.resume().catch(() => {});
     }
 
     function syncPlayback() {
@@ -82,59 +76,35 @@ function useAmbientMusic() {
     }
 
     context.addEventListener("statechange", syncPlayback);
-    window.addEventListener("click", resume, true);
-    window.addEventListener("pointerup", resume, true);
-    document.addEventListener("visibilitychange", onVisibilityChange);
-    window.addEventListener("keydown", resume, true);
+    window.addEventListener("click", resume);
+    window.addEventListener("keydown", resume);
     syncPlayback();
     resume();
 
     return () => {
-      audio.current = null;
-      window.removeEventListener("click", resume, true);
-      window.removeEventListener("pointerup", resume, true);
-      document.removeEventListener("visibilitychange", onVisibilityChange);
-      window.removeEventListener("keydown", resume, true);
+      window.removeEventListener("click", resume);
+      window.removeEventListener("keydown", resume);
       context.removeEventListener("statechange", syncPlayback);
       if (stop) stop();
       else void context.close();
     };
   }, [enabled]);
 
-  function toggle() {
-    if (enabled && !playing) {
-      void audio.current?.resume().catch(() => {});
-      return;
-    }
-    setPlaying(false);
-    setEnabled((value) => !value);
-  }
-
-  return { enabled, playing, supported, toggle };
-}
-
-const MusicContext = createContext<ReturnType<typeof useAmbientMusic> | null>(null);
-
-export function MusicProvider({ children }: { children: ReactNode }) {
-  const music = useAmbientMusic();
-  return <MusicContext.Provider value={music}>{children}</MusicContext.Provider>;
-}
-
-export function SoundToggle() {
-  const music = useContext(MusicContext);
-  if (!music?.supported) return null;
-  const { enabled, playing, toggle } = music;
+  if (!supported) return null;
   return (
     <button
       type="button"
       className="sound"
-      onClick={toggle}
-      title={enabled && !playing ? "Start ambient music" : "Toggle ambient music"}
-      aria-pressed={playing}
+      onClick={() => {
+        setPlaying(false);
+        setEnabled((value) => !value);
+      }}
+      title={enabled && !playing ? "Music will start after interaction" : "Toggle ambient music"}
+      aria-pressed={enabled}
       data-playing={playing}
     >
       <span className="wave" aria-hidden="true"><i /><i /><i /><i /><i /></span>
-      {playing ? "Sound on" : enabled ? "Start sound" : "Sound off"}
+      Sound {enabled ? "on" : "off"}
     </button>
   );
 }

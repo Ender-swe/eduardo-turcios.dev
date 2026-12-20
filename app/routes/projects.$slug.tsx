@@ -7,7 +7,6 @@ import Markdown from "react-markdown";
 import type { Route } from "./+types/projects.$slug";
 import { projects } from "~/data/projects";
 import { profile } from "~/load-context";
-import { SoundToggle } from "~/components/SoundToggle";
 import { TechList } from "~/components/Projects";
 import { GitHubIcon, Pixel } from "~/components/Icons";
 import about from "../../ABOUT.md?raw";
@@ -36,10 +35,7 @@ export default function ProjectDetail() {
 
   return (
     <main id="main" className="detail wrap">
-      <div className="flex items-center">
-        <Link className="text-link" to="/#projects">Back to projects</Link>
-        <SoundToggle />
-      </div>
+      <Link className="text-link" to="/#projects">Back to projects</Link>
       <h1>{name}<span>.</span></h1>
       <p className="lede">{description}</p>
       <TechList tech={tech} />
