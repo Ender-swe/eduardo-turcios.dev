@@ -76,8 +76,8 @@ a:hover, button:hover { color: var(--accent); }
 [data-theme="light"] .constellation { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-group(root) { animation-duration: .4s; }
-  /* Both layers share the same dimensions, so the reflections follow the crop. */
-  [data-theme="light"] .sky { background-image: url("/images/rooftop-glints.svg"), var(--rooftop); }
+  /* Both layers share the same dimensions, so the flight paths follow the crop. */
+  [data-theme="light"] .sky { background-image: url("/images/rooftop-flights.svg"), var(--rooftop); }
 }
 [data-theme="light"] .sky::after {
   background:
