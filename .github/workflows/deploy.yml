@@ -46,7 +46,7 @@ jobs:
           test -s _root.data
           test -s images/rooftop.webp
           test -s images/rooftop-day.webp
-          test -s images/rooftop-glints.svg
+          test -s images/rooftop-flights.svg
           for page in projects/*/index.html; do
             test -s "$page"
             test -s "${page%/index.html}.data"
