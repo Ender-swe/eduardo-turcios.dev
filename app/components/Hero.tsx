@@ -2,84 +2,79 @@
  * @copyright 2026 Eduardo Turcios. All rights reserved.
  * Unauthorized use, reproduction, or distribution of this file is strictly prohibited.
  */
-import { motion } from 'framer-motion';
-import { GITHUB_USERNAME, NAME, LINKEDIN_SLUG } from '~/load-context';
-import { fadeUpVariants, staggerContainer } from '~/lib/animations';
-import { GitHub, LinkedIn } from '~/components/icons';
-import { Link } from 'react-router';
+import { useEffect, useState } from "react";
+import type { Profile } from "~/load-context";
+import { GitHubIcon, LinkedInIcon, MailIcon, Pixel } from "./Icons";
+import { SoundToggle } from "./SoundToggle";
 
-export function Hero() {
-  const githubUrl = `https://github.com/${GITHUB_USERNAME}`;
+function HoustonTime() {
+  const [time, setTime] = useState("");
+  useEffect(() => {
+    const formatter = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Chicago",
+      hour: "numeric",
+      minute: "2-digit",
+    });
+    const update = () => setTime(formatter.format(new Date()));
+    update();
+    const interval = window.setInterval(update, 1000 * 10);
+    return () => window.clearInterval(interval);
+  }, []);
 
   return (
-    <section
-      id='hero'
-      className='mt-14 flex min-h-[calc(100vh-56px)] items-center justify-center px-4'
-    >
-      <motion.div
-        className='mx-auto flex w-full max-w-5xl flex-col gap-8 py-16'
-        variants={staggerContainer}
-        initial='hidden'
-        animate='visible'
-      >
-        {/* Greeting tag */}
-        <motion.span
-          variants={fadeUpVariants}
-          className='font-mono text-sm tracking-widest text-[var(--color-accent)] uppercase'
-        >
-          Hello, world
-        </motion.span>
+    <div className="location">
+      <Pixel icon="pin" /> Houston, TX
+      {time && <span>{time}</span>}
+    </div>
+  );
+}
 
-        {/* Name */}
-        <motion.h1
-          variants={fadeUpVariants}
-          className='text-5xl leading-tight font-bold text-[var(--color-text)] sm:text-6xl md:text-7xl'
-        >
-          {NAME || 'Your Name'}
-        </motion.h1>
+export function SocialLinks({ profile }: { profile: Profile }) {
+  return (
+    <div className="socials">
+      <a href={`https://github.com/${profile.github}`} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><GitHubIcon /></a>
+      <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><LinkedInIcon /></a>
+      {profile.email && (
+        <a href={`mailto:${profile.email}`} aria-label="Email"><MailIcon /></a>
+      )}
+    </div>
+  );
+}
 
-        {/* Divider accent */}
-        <motion.div
-          variants={fadeUpVariants}
-          className='h-1 w-16 rounded-full bg-[var(--color-accent)]'
-        />
-
-        {/* Short bio */}
-        <motion.p
-          variants={fadeUpVariants}
-          className='max-w-xl text-lg leading-relaxed text-[var(--color-muted)] sm:text-xl'
-        >
-          Computer Science student, USMC veteran, software developer.
-        </motion.p>
-
-        {/* Social / contact links */}
-        <motion.div variants={fadeUpVariants} className='mt-2 flex flex-wrap gap-4'>
-          {GITHUB_USERNAME && (
-            <Link
-              to={githubUrl}
-              target='_blank'
-              rel='noopener noreferrer'
-              aria-label='GitHub'
-              className='inline-flex items-center gap-2 rounded-md border border-[var(--color-accent)] px-5 py-2.5 text-sm font-medium text-[var(--color-accent)] shadow-[0_2px_8px_rgba(0,212,255,0.2)] transition-all hover:bg-[var(--color-accent)] hover:text-[var(--color-bg)] hover:shadow-[0_2px_14px_rgba(0,212,255,0.45)]'
-            >
-              <GitHub />
-              GitHub
-            </Link>
-          )}
-          {LINKEDIN_SLUG && (
-            <Link
-              to={`https://www.linkedin.com/in/${LINKEDIN_SLUG}`}
-              target='_blank'
-              rel='noopener noreferrer'
-              aria-label='LinkedIn'
-              className='inline-flex items-center gap-2 rounded-md border border-[var(--color-muted)] px-5 py-2.5 text-sm font-medium text-[var(--color-muted)] shadow-[0_2px_8px_rgba(74,85,104,0.2)] transition-all hover:border-[var(--color-text)] hover:text-[var(--color-text)] hover:shadow-[0_2px_14px_rgba(226,232,240,0.2)]'
-            >
-              <LinkedIn />
-              LinkedIn
-            </Link>
-          )}
-        </motion.div>
-      </motion.div>
+export function Hero({ profile }: { profile: Profile }) {
+  const [firstName, ...rest] = profile.name.split(" ");
+  return (
+    <section id="hero" aria-label="Introduction">
+      <div className="sky" aria-hidden="true">
+        <img src="/images/rooftop.webp" width="1672" height="941" alt="" fetchPriority="high" />
+      </div>
+      <div className="constellation" aria-hidden="true">
+        <Pixel icon="sparkle" /><Pixel icon="sparkle" /><Pixel icon="sparkle" />
+        <Pixel icon="sparkle" /><Pixel icon="sparkle" /><Pixel icon="sparkle" />
+      </div>
+      <div className="wrap hero-inner">
+        <div className="hero-copy">
+          <p className="eyebrow"><Pixel icon="terminal" /> Software engineer</p>
+          <h1>{firstName} <span>{rest.join(" ")}</span></h1>
+          <p className="intro">
+            Full-stack developer and Marine Corps veteran building web apps with React, TypeScript, and .NET.
+          </p>
+          <div className="actions">
+            <a className="button primary" href="#projects"><Pixel icon="folder" />View projects</a>
+            {profile.resumeUrl && (
+              <a className="button secondary" href={profile.resumeUrl} target="_blank" rel="noopener noreferrer">
+                <Pixel icon="document" />Resume
+              </a>
+            )}
+          </div>
+        </div>
+        <div className="hero-base">
+          <SocialLinks profile={profile} />
+          <HoustonTime />
+          <a href="#projects" aria-label="Scroll to projects" className="scroll-link"><Pixel icon="scroll" /></a>
+          <SoundToggle />
+        </div>
+      </div>
     </section>
   );
 }

@@ -1,23 +1,11 @@
-## Overview
+## Behind the site
 
-A full-stack personal portfolio site built with React Router 7 and server-side rendering. The site statically pre-renders at build time and is served via a lightweight Express adapter, making it fast to load with no client-side data fetching on first paint.
+I built this portfolio with TypeScript, React 19, and React Router 7. Each project has its own URL. React Router pre-renders the homepage and all the project pages at build time, so visitors can read them before JavaScript loads.
 
-## Features
+## A Houston sunset
 
-- Server-side rendering (SSR) with static pre-rendering via React Router 7
-- Per-project detail pages that fetch and render `ABOUT.md` from each project's GitHub repository at build time
-- Responsive navigation bar with smooth-scroll anchor links and a mobile hamburger menu
-- Custom Tailwind CSS 4 design system with dark-mode color tokens
-- Custom Gravity font family loaded via `@font-face`
-- Environment-driven personal info (name, email, LinkedIn, GitHub username)
-- Full TypeScript coverage with generated route types
+The skyline is a WebP illustration. The stars are separate SVGs animated with CSS, so they can sit still when a visitor prefers reduced motion. The clock uses Houston time regardless of where the visitor lives.
 
-## Tech Stack
+## Sound
 
-- **React 19** — UI component model
-- **React Router 7** — file-based routing, SSR, and static pre-rendering
-- **TypeScript** — end-to-end type safety including generated route param types
-- **Tailwind CSS 4** — utility-first styling with CSS custom property design tokens
-- **Vite** — dev server with HMR and production bundling
-- **Vitest + Testing Library** — component and loader unit tests
-- **Docker** — multi-stage build served on port 3000 via `@react-router/serve`
+Music starts automatically or, if the browser requires it, after the first interaction. The browser synthesizes a short chord progression with the Web Audio API. The site schedules each note against the audio clock and fades the music out when the listener switches it off.

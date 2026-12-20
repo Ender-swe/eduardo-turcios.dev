@@ -2,64 +2,49 @@
  * @copyright 2026 Eduardo Turcios. All rights reserved.
  * Unauthorized use, reproduction, or distribution of this file is strictly prohibited.
  */
-import { render, screen, fireEvent } from '@testing-library/react';
-import { describe, it, expect } from 'vitest';
-import { GITHUB_USERNAME } from '~/load-context';
-import { NavBar } from './NavBar';
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, it, expect } from "vitest";
+import { MemoryRouter } from "react-router";
+import { NavBar } from "./NavBar";
 
-describe('NavBar', () => {
-  it('renders the site name', () => {
-    render(<NavBar />);
-    expect(screen.getByText('Ender')).toBeInTheDocument();
-  });
+function renderNav(path = "/") {
+  render(<MemoryRouter initialEntries={[path]}><NavBar /></MemoryRouter>);
+  return screen.getByRole("button", { name: /toggle navigation/i });
+}
 
-  it('renders a GitHub profile link using GITHUB_USERNAME from env', () => {
-    render(<NavBar />);
-    const githubLink = screen.getByRole('link', { name: /github/i });
-    expect(githubLink).toHaveAttribute('href', `https://github.com/${GITHUB_USERNAME}`);
-    expect(githubLink).toHaveAttribute('target', '_blank');
-    expect(githubLink).toHaveAttribute('rel', 'noopener noreferrer');
-  });
-
-  it('renders all section anchor links', () => {
-    render(<NavBar />);
-    const expectedAnchors = [
-      { label: 'Hero', href: '#hero' },
-      { label: 'Projects', href: '#projects' },
-      { label: 'Education', href: '#education' },
-      { label: 'Experience', href: '#experience' },
-    ];
-    for (const { label, href } of expectedAnchors) {
-      const link = screen.getByRole('link', { name: label });
-      expect(link).toHaveAttribute('href', href);
+describe("NavBar", () => {
+  it("uses homepage anchors that also work from detail pages", () => {
+    renderNav("/projects/melloclean");
+    for (const [name, id] of Object.entries({
+      Home: "hero", Projects: "projects", Experience: "experience", About: "about", Contact: "contact",
+    })) {
+      expect(screen.getByRole("link", { name })).toHaveAttribute("href", `/#${id}`);
     }
+    expect(screen.getByRole("link", { name: "Projects" })).toHaveAttribute("aria-current", "location");
   });
 
-  it('hamburger button toggles mobile menu visibility', () => {
-    render(<NavBar />);
-    const toggle = screen.getByRole('button', { name: /toggle navigation/i });
-
-    // When hidden, aria-label name is not computed — query by id instead
-    const mobileNav = document.getElementById('mobile-nav')!;
-    expect(mobileNav).not.toBeVisible();
-
+  it("opens and closes the menu on tap and when following a link", () => {
+    const toggle = renderNav();
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
     fireEvent.click(toggle);
-    expect(mobileNav).toBeVisible();
-
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("navigation")).toHaveClass("open");
     fireEvent.click(toggle);
-    expect(mobileNav).not.toBeVisible();
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(toggle);
+    const about = screen.getByRole("link", { name: "About" });
+    about.addEventListener("click", (event) => event.preventDefault());
+    fireEvent.click(about);
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
   });
 
-  it('mobile menu contains all section links', () => {
-    render(<NavBar />);
-    const toggle = screen.getByRole('button', { name: /toggle navigation/i });
+  it("returns focus to the toggle on Escape", () => {
+    const toggle = renderNav();
     fireEvent.click(toggle);
-
-    const mobileNav = screen.getByRole('navigation', { name: /mobile/i });
-    const hrefs = Array.from(mobileNav.querySelectorAll('a')).map((a) => a.getAttribute('href'));
-    expect(hrefs).toContain('#hero');
-    expect(hrefs).toContain('#projects');
-    expect(hrefs).toContain('#education');
-    expect(hrefs).toContain('#experience');
+    const home = screen.getByRole("link", { name: "Home" });
+    home.focus();
+    fireEvent.keyDown(home, { key: "Escape" });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(toggle).toHaveFocus();
   });
 });

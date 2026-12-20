@@ -3,7 +3,7 @@
  * Unauthorized use, reproduction, or distribution of this file is strictly prohibited.
  */
 import { useTheme } from '~/context/theme';
-import { Moon, Sun } from './icons';
+import { Moon, Sun } from './LicensedIcons';
 
 export function ThemeToggle() {
   const { theme, toggle } = useTheme();
@@ -13,7 +13,7 @@ export function ThemeToggle() {
       type='button'
       aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
       onClick={toggle}
-      className='cursor-pointer text-[var(--color-muted)] transition-all hover:text-[var(--color-accent)] hover:drop-shadow-[0_0_6px_rgba(0,212,255,0.5)]'
+      className='p-2'
     >
       {theme === 'dark' ? (
         /* Sun icon */

@@ -2,41 +2,27 @@
  * @copyright 2026 Eduardo Turcios. All rights reserved.
  * Unauthorized use, reproduction, or distribution of this file is strictly prohibited.
  */
-/**
- * Static work-experience data for the portfolio.
- *
- * Each entry describes one position held.
- *
- * @module data/experience
- */
-
-/** A single work-experience entry. */
-export interface ExperienceEntry {
-  /** Name of the organisation. */
-  organisation: string;
-  /** Job title or role. */
-  role: string;
-  /** Location of the position. */
-  location: string;
-  /** Start date string (e.g. "Jan 2015"). */
-  startDate: string;
-  /** End date string, or "Present" for current roles. */
-  endDate: string;
-  /** Bullet-point highlights for this position. */
-  bullets: string[];
-}
-
-/** All experience entries, ordered most-recent first. */
-export const experience: ExperienceEntry[] = [
+export const experience = [
   {
-    organisation: 'US Marine Corps',
-    role: 'Operational Supervisor',
-    location: 'Camp Pendleton, CA',
-    startDate: 'Jan 2015',
-    endDate: 'Jan 2019',
+    organisation: "Surveys & Analysis Utility Solution",
+    role: "Field Technician",
+    location: "Houston, TX",
+    startDate: "Sep 2025",
+    endDate: "Present",
     bullets: [
-      'Managed training schedules for 200+ personnel; awarded Navy/Marine Corps Achievement Medal',
-      'Supervised a team of 10 and developed internal operational tools',
+      "I survey properties for gas leaks using Picarro detection equipment, LISA mapping software, and Encore reporting tools. My leak find rate is 96%.",
+      "I explain the inspection process to six to ten customers a day and work with property owners to arrange safe access.",
+    ],
+  },
+  {
+    organisation: "United States Marine Corps",
+    role: "Operational Supervisor",
+    location: "Camp Pendleton, CA",
+    startDate: "Jan 2015",
+    endDate: "Jan 2019",
+    bullets: [
+      "I built spreadsheet tools to manage training schedules and track attendance and readiness for more than 200 Marines.",
+      "I received the Navy and Marine Corps Achievement Medal for improving training coordination and unit readiness.",
     ],
   },
 ];

@@ -2,6 +2,8 @@
  * @copyright 2026 Eduardo Turcios. All rights reserved.
  * Unauthorized use, reproduction, or distribution of this file is strictly prohibited.
  */
+import { useEffect, useState } from "react";
+import { ThemeContext, type Theme } from "~/context/theme";
 import {
   isRouteErrorResponse,
   Links,
@@ -9,25 +11,21 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
-} from 'react-router';
-import { useEffect, useState } from 'react';
+} from "react-router";
 
-import type { Route } from './+types/root';
-import './css/app.css';
-import './css/fonts.css';
-import { NavBar } from '~/components/NavBar';
-import { ThemeContext, type Theme } from '~/context/theme';
+import type { Route } from "./+types/root";
+import "./css/app.css";
+import "./css/fonts.css";
+import { NavBar } from "~/components/NavBar";
 
 export const links: Route.LinksFunction = () => [
-  { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+  { rel: "icon", href: "/et.svg", type: "image/svg+xml" },
   {
-    rel: 'preconnect',
-    href: 'https://fonts.gstatic.com',
-    crossOrigin: 'anonymous',
-  },
-  {
-    rel: 'stylesheet',
-    href: 'https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap',
+    rel: "preload",
+    href: "/fonts/dm-sans.woff2",
+    as: "font",
+    type: "font/woff2",
+    crossOrigin: "anonymous",
   },
 ];
 
@@ -59,6 +57,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <head>
           <meta charSet='utf-8' />
           <meta name='viewport' content='width=device-width, initial-scale=1' />
+          <meta name="theme-color" content="#0c0d24" />
           <Meta />
           <Links />
         </head>
@@ -75,6 +74,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 export default function App() {
   return (
     <>
+      <a className="skip" href="#main">Skip to content</a>
       <NavBar />
       <Outlet />
     </>
@@ -82,25 +82,28 @@ export default function App() {
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
-  let message = 'Oops!';
-  let details = 'An unexpected error occurred.';
+  let message = "Oops!";
+  let details = "An unexpected error occurred.";
   let stack: string | undefined;
 
   if (isRouteErrorResponse(error)) {
-    message = error.status === 404 ? '404' : 'Error';
+    message = error.status === 404 ? "404" : "Error";
     details =
-      error.status === 404 ? 'The requested page could not be found.' : error.statusText || details;
+      error.status === 404
+        ? "The requested page could not be found."
+        : error.statusText || details;
   } else if (import.meta.env.DEV && error && error instanceof Error) {
     details = error.message;
     stack = error.stack;
   }
 
   return (
-    <main className='container mx-auto p-4 pt-16'>
+    <main className="detail wrap" id="main">
       <h1>{message}</h1>
       <p>{details}</p>
+      <a className="text-link" href="/">Return home</a>
       {stack && (
-        <pre className='w-full overflow-x-auto p-4'>
+        <pre className="w-full p-4 overflow-x-auto">
           <code>{stack}</code>
         </pre>
       )}

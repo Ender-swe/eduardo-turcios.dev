@@ -2,59 +2,57 @@
  * @copyright 2026 Eduardo Turcios. All rights reserved.
  * Unauthorized use, reproduction, or distribution of this file is strictly prohibited.
  */
-import { render, screen } from '@testing-library/react';
-import { describe, it, expect } from 'vitest';
-import { GITHUB_USERNAME, NAME, LINKEDIN_SLUG } from '~/load-context';
-import { Hero } from './Hero';
+import { render, screen } from "@testing-library/react";
+import { describe, it, expect } from "vitest";
+import { profile as defaults } from "~/load-context";
+import { Hero } from "./Hero";
 
-describe('Hero', () => {
-  it("renders the section with id='hero'", () => {
-    render(<Hero />);
-    expect(document.getElementById('hero')).toBeInTheDocument();
+const profile = { ...defaults, email: "test@example.org" };
+
+describe("Hero", () => {
+  it("omits email controls when the address is unset", () => {
+    render(<Hero profile={{ ...profile, email: "" }} />);
+    expect(screen.queryByRole("link", { name: "Email" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Copy email address" })).toBeNull();
   });
 
-  it('renders the name from PORTFOLIO_NAME env var', () => {
-    render(<Hero />);
-    const heading = screen.getByRole('heading', { level: 1 });
-    const expectedName = NAME || 'Your Name';
-    expect(heading).toHaveTextContent(expectedName);
+  it("introduces the engineer by name, including a multi-word surname", () => {
+    render(<Hero profile={{ ...profile, name: "Test Van Dale" }} />);
+    expect(document.getElementById("hero")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Test Van Dale");
+    expect(screen.getByText(/software engineer/i)).toBeVisible();
+    expect(screen.getByText(/Marine Corps veteran/)).toBeVisible();
   });
 
-  it('renders the short bio', () => {
-    render(<Hero />);
-    const bio = screen.getByText(/computer science student/i);
-    expect(bio).toBeInTheDocument();
-    expect(bio.textContent).toMatch(/usmc veteran/i);
-    expect(bio.textContent).toMatch(/software developer/i);
+  it("opens the configured resume in a new tab", () => {
+    const resumeUrl = "https://example.org/shared/resume";
+    render(<Hero profile={{ ...profile, resumeUrl }} />);
+    const link = screen.getByRole("link", { name: "Resume" });
+    expect(link).toHaveAttribute("href", resumeUrl);
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noopener noreferrer");
   });
 
-  it('renders a GitHub link when GITHUB_USERNAME is set', () => {
-    if (!GITHUB_USERNAME) return;
-    render(<Hero />);
-    const link = screen.getByRole('link', { name: /github/i });
-    expect(link).toHaveAttribute('href', `https://github.com/${GITHUB_USERNAME}`);
-    expect(link).toHaveAttribute('target', '_blank');
-    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+  it("hides the resume link when no URL is configured", () => {
+    render(<Hero profile={{ ...profile, resumeUrl: "" }} />);
+    expect(screen.queryByRole("link", { name: /resume/i })).toBeNull();
+    expect(screen.getByRole("link", { name: "View projects" })).toHaveAttribute("href", "#projects");
   });
 
-  it('renders a LinkedIn link when PORTFOLIO_LINKEDIN_URL is set', () => {
-    if (!LINKEDIN_SLUG) return;
-    render(<Hero />);
-    const link = screen.getByRole('link', { name: /linkedin/i });
-    expect(link).toHaveAttribute('href', LINKEDIN_SLUG);
-    expect(link).toHaveAttribute('target', '_blank');
-    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+  it("uses the supplied profile for external links and email", () => {
+    render(<Hero profile={profile} />);
+    for (const [name, href] of [["GitHub", `https://github.com/${profile.github}`], ["LinkedIn", profile.linkedin]]) {
+      const link = screen.getByRole("link", { name });
+      expect(link).toHaveAttribute("href", href);
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    }
+    expect(screen.getByRole("link", { name: "Email" })).toHaveAttribute("href", `mailto:${profile.email}`);
   });
 
-  it('does not render GitHub link when GITHUB_USERNAME is empty', () => {
-    if (GITHUB_USERNAME) return;
-    render(<Hero />);
-    expect(screen.queryByRole('link', { name: /github/i })).not.toBeInTheDocument();
-  });
-
-  it('does not render LinkedIn link when PORTFOLIO_LINKEDIN_URL is empty', () => {
-    if (LINKEDIN_SLUG) return;
-    render(<Hero />);
-    expect(screen.queryByRole('link', { name: /linkedin/i })).not.toBeInTheDocument();
+  it("shows local time in Houston and omits music controls without Web Audio", async () => {
+    render(<Hero profile={profile} />);
+    expect(await screen.findByText(/\d+:\d\d (AM|PM)/i)).toBeVisible();
+    expect(screen.queryByRole("button", { name: /sound/i })).toBeNull();
   });
 });
