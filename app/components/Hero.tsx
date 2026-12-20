@@ -45,9 +45,7 @@ export function Hero({ profile }: { profile: Profile }) {
   const [firstName, ...rest] = profile.name.split(" ");
   return (
     <section id="hero" aria-label="Introduction">
-      <div className="sky" aria-hidden="true">
-        <img src="/images/rooftop.webp" width="1672" height="941" alt="" fetchPriority="high" />
-      </div>
+      <div className="sky" aria-hidden="true" />
       <div className="constellation" aria-hidden="true">
         <Pixel icon="sparkle" /><Pixel icon="sparkle" /><Pixel icon="sparkle" />
         <Pixel icon="sparkle" /><Pixel icon="sparkle" /><Pixel icon="sparkle" />

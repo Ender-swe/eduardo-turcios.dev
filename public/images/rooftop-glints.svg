@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" width="1672" height="941" fill="white">
+  <style>
+    use {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: glint 12s steps(5) infinite;
+    }
+    @keyframes glint {
+      0%, 7%, 100% { opacity: 0; transform: scale(.2); }
+      3% { opacity: 1; transform: scale(1); }
+    }
+  </style>
+  <defs>
+    <path id="spark" d="M-2-14h4v8h2v2h2v2h8v4H6v2H4v2H2v8h-4V6h-2V4h-2V2h-8v-4h8v-2h2v-2h2z"/>
+  </defs>
+  <use href="#spark" x="1168" y="354" style="animation-delay:1s"/>
+  <use href="#spark" x="1311" y="393" style="animation-delay:3.5s"/>
+  <use href="#spark" x="817" y="429" style="animation-delay:6s"/>
+  <use href="#spark" x="1596" y="376" style="animation-delay:8s"/>
+  <use href="#spark" x="1188" y="507" style="animation-delay:10s"/>
+</svg>

@@ -29,35 +29,58 @@ export const links: Route.LinksFunction = () => [
   },
 ];
 
+// Resolve the theme before the prerendered page paints.
+const initTheme = `
+  (() => {
+    let theme;
+    try { theme = localStorage.getItem("theme"); } catch {}
+    if (theme !== "light" && theme !== "dark") {
+      theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    }
+    document.documentElement.dataset.theme = theme;
+  })();
+`;
+
 export function Layout({ children }: { children: React.ReactNode }) {
-  // null = not yet resolved on client (SSR renders no attribute → CSS media
-  // query handles system preference without any flash on first visit)
   const [theme, setTheme] = useState<Theme | null>(null);
 
   useEffect(() => {
-    const stored = localStorage.getItem('theme') as Theme | null;
-    if (stored === 'dark' || stored === 'light') {
-      setTheme(stored);
-    } else {
-      setTheme(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    const media = window.matchMedia("(prefers-color-scheme: light)");
+    function syncTheme() {
+      try {
+        const stored = localStorage.getItem("theme");
+        if (stored === "light" || stored === "dark") {
+          setTheme(stored);
+          return;
+        }
+      } catch {
+        // Storage may be disabled.
+      }
+      setTheme(media.matches ? "light" : "dark");
     }
+    syncTheme();
+    media.addEventListener("change", syncTheme);
+    return () => media.removeEventListener("change", syncTheme);
   }, []);
 
   const toggle = () => {
-    setTheme((prev) => {
-      const next = prev === 'light' ? 'dark' : 'light';
-      localStorage.setItem('theme', next);
-      return next;
-    });
+    const next = theme === "light" ? "dark" : "light";
+    setTheme(next);
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      // Keep the selection in memory when storage is disabled.
+    }
   };
 
   return (
     <ThemeContext.Provider value={{ theme: theme ?? 'dark', toggle }}>
-      <html lang='en' {...(theme ? { 'data-theme': theme } : {})}>
+      <html lang="en" data-theme={theme ?? undefined} suppressHydrationWarning>
         <head>
           <meta charSet='utf-8' />
           <meta name='viewport' content='width=device-width, initial-scale=1' />
-          <meta name="theme-color" content="#0c0d24" />
+          <script dangerouslySetInnerHTML={{ __html: initTheme }} />
+          <meta name="theme-color" content={theme === "light" ? "#edf7ff" : "#0a0b1c"} />
           <Meta />
           <Links />
         </head>

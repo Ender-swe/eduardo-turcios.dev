@@ -21,7 +21,7 @@ export function Monogram() {
   return (
     <svg aria-hidden="true" viewBox="0 0 44 24" width="55" height="30" fill="currentColor">
       <path d="M0 0h16v5H6v4h9v5H6v5h10v5H0zM19 0h19v5h-7v19h-6V5h-6z" />
-      <path fill="var(--accent)" d="M35 18h6v6h-6z" />
+      <path fill="var(--marker)" d="M35 18h6v6h-6z" />
     </svg>
   );
 }

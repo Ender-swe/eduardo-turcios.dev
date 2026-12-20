@@ -3,8 +3,9 @@
  * Unauthorized use, reproduction, or distribution of this file is strictly prohibited.
  */
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { MemoryRouter } from "react-router";
+import { ThemeContext } from "~/context/theme";
 import { NavBar } from "./NavBar";
 
 function renderNav(path = "/") {
@@ -13,6 +14,22 @@ function renderNav(path = "/") {
 }
 
 describe("NavBar", () => {
+  it("lets visitors switch themes without opening the mobile menu", () => {
+    const toggle = vi.fn();
+    render(
+      <MemoryRouter>
+        <ThemeContext.Provider value={{ theme: "light", toggle }}>
+          <NavBar />
+        </ThemeContext.Provider>
+      </MemoryRouter>
+    );
+    const themeButton = screen.getByRole("button", { name: "Switch to dark mode" });
+    expect(screen.getByRole("navigation")).not.toContainElement(themeButton);
+    fireEvent.click(themeButton);
+    expect(toggle).toHaveBeenCalledOnce();
+    expect(screen.getByRole("button", { name: "Toggle navigation" })).toHaveAttribute("aria-expanded", "false");
+  });
+
   it("uses homepage anchors that also work from detail pages", () => {
     renderNav("/projects/melloclean");
     for (const [name, id] of Object.entries({

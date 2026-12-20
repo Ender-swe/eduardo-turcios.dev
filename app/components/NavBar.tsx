@@ -71,9 +71,12 @@ export function NavBar() {
         <a href="/#hero" aria-label="Eduardo Turcios home" className="brand" onClick={close}>
           <Monogram />
         </a>
-        <a className="button contact-link" href="/#contact" onClick={close}>
-          <Pixel icon="mail" />Contact
-        </a>
+        <div className="nav-actions">
+          <ThemeToggle />
+          <a className="button contact-link" href="/#contact" onClick={close}>
+            <Pixel icon="mail" />Contact
+          </a>
+        </div>
         <button
           ref={toggle}
           className="menu-toggle"
@@ -94,7 +97,6 @@ export function NavBar() {
               {label}
             </a>
           ))}
-          <ThemeToggle />
         </nav>
       </div>
     </header>
