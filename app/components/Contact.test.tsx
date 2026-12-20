@@ -30,6 +30,14 @@ describe("Contact", () => {
     expect(screen.getByRole("status")).toHaveTextContent("Email selected");
   });
 
+  it("links to the website source on GitHub even without a resume", () => {
+    render(<Contact profile={{ ...profile, resumeUrl: "" }} />);
+    const link = screen.getByRole("link", { name: "View code" });
+    expect(link).toHaveAttribute("href", "https://github.com/Ender-swe/eduardo-turcios.dev");
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  });
+
   it("opens the configured resume in a new tab", () => {
     const resumeUrl = "https://example.org/shared/resume";
     render(<Contact profile={{ ...profile, resumeUrl }} />);

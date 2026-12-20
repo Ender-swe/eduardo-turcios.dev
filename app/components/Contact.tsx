@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { portfolioRepository } from "~/data/projects";
 import type { Profile } from "~/load-context";
 import { Monogram, Pixel } from "./Icons";
 import { SocialLinks } from "./Hero";
@@ -41,11 +42,16 @@ export function Contact({ profile }: { profile: Profile }) {
         <div className="foot-row">
           <a href="#hero" aria-label="Back to top" className="brand"><Monogram /></a>
           <SocialLinks profile={profile} />
-          {profile.resumeUrl && (
-            <a className="resume-link" href={profile.resumeUrl} target="_blank" rel="noopener noreferrer">
-              <Pixel icon="document" />View resume
+          <div className="footer-links">
+            <a href={portfolioRepository} target="_blank" rel="noopener noreferrer">
+              <Pixel icon="terminal" />View code
             </a>
-          )}
+            {profile.resumeUrl && (
+              <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer">
+                <Pixel icon="document" />View resume
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </footer>

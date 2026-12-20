@@ -13,6 +13,8 @@ export interface Project {
   repository?: string;
 }
 
+export const portfolioRepository = "https://github.com/Ender-swe/eduardo-turcios.dev";
+
 export const projects: Project[] = [
   {
     slug: "melloclean",
@@ -68,7 +70,7 @@ export const projects: Project[] = [
     slug: "portfolio-site",
     name: "Portfolio Site",
     description: "The design and engineering behind this portfolio.",
-    repository: "https://github.com/Ender-swe/eduardo-turcios.dev",
+    repository: portfolioRepository,
     tech: ["React 19", "React Router 7", "TypeScript", "Tailwind CSS", "Vite"],
     bullets: [],
   },

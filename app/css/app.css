@@ -504,9 +504,20 @@ section article > p, .job-summary, .credential, .project > p, .detail .story {
 .email-row [role=status] { position: absolute; top: calc(100% + .45rem); font-size: .94rem; }
 .email { color: var(--accent); font-size: clamp(1.1rem, 5vw, 2.5rem); letter-spacing: -.035em; overflow-wrap: anywhere; }
 .email:hover { color: var(--foreground); }
-.foot-row { display: flex; align-items: center; gap: 2rem; margin-top: 5rem; border-top: 1px solid var(--line); padding-top: 2rem; }
-.resume-link { display: flex; align-items: center; gap: .5rem; margin-left: auto; font-weight: 550; }
-.resume-link .pixel { color: var(--accent); }
+.foot-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 5rem;
+  border-top: 1px solid var(--line);
+  padding-top: 2rem;
+  /* Keep the links clear of the floating sound and theme buttons. */
+  padding-right: max(0px, calc(6rem + env(safe-area-inset-right) - (100vw - 100%) / 2));
+}
+.footer-links { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-left: auto; font-weight: 550; }
+.footer-links a { display: flex; align-items: center; gap: .5rem; }
+.footer-links .pixel { color: var(--accent); }
 
 /* Project pages */
 .detail { max-width: 62rem; padding-block: 9rem 7rem; }
@@ -600,8 +611,8 @@ section article > p, .job-summary, .credential, .project > p, .detail .story {
   .job-time { display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; }
   .job-time p:first-child { margin-bottom: 0; }
   .background { grid-template-columns: 1fr; gap: 3.3rem; margin-top: 3rem; }
-  #contact { background-position: center, center, 80% 50%; box-shadow: inset 0 0 0 100rem #0a0b1c60; }
-  .foot-row { gap: 1.5rem; }
+  #contact { padding-bottom: calc(9rem + env(safe-area-inset-bottom)); background-position: center, center, 80% 50%; box-shadow: inset 0 0 0 100rem #0a0b1c60; }
+  .foot-row { gap: 1.5rem; padding-right: 0; }
   .foot-row .brand { display: none; }
   .detail { padding-top: 7rem; }
   .detail-cover { height: 50vw; object-fit: cover; }
@@ -612,7 +623,7 @@ section article > p, .job-summary, .credential, .project > p, .detail .story {
   .project > p { margin-block: .35rem 1rem; }
   h2 { font-size: clamp(2.3rem, 9.4vw, 3.5rem); margin-bottom: 2rem; }
   .subheading { font-size: .9rem; margin: 0; }
-  .resume-link { font-size: .9rem; }
+  .footer-links { margin-left: 0; font-size: .9rem; }
   .email-row { gap: 0; }
 }
 @media (max-height: 740px) and (max-width: 760px) {
@@ -623,8 +634,6 @@ section article > p, .job-summary, .credential, .project > p, .detail .story {
 @media (max-width: 370px) {
   .hero-copy h1 { font-size: 17vw; }
   .actions .button { padding-inline: .75rem; gap: .45rem; font-size: .875rem; }
-  .foot-row { flex-wrap: wrap; }
-  .resume-link { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
