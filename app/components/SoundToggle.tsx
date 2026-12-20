@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // A quiet, looping electric-piano progression. Schedule with the audio clock
 // so the notes stay in time even when animation frames are slow.
@@ -49,6 +49,7 @@ function playSkyline(context: AudioContext) {
 }
 
 export function SoundToggle() {
+  const audio = useRef<AudioContext | null>(null);
   const [enabled, setEnabled] = useState(true);
   const [playing, setPlaying] = useState(false);
   const [supported, setSupported] = useState(true);
@@ -61,6 +62,7 @@ export function SoundToggle() {
     if (!enabled) return;
 
     const context = new AudioContext();
+    audio.current = context;
     let stop: (() => void) | undefined;
 
     // Browsers can leave resume() pending until a user gesture.
@@ -76,14 +78,14 @@ export function SoundToggle() {
     }
 
     context.addEventListener("statechange", syncPlayback);
-    window.addEventListener("click", resume);
-    window.addEventListener("keydown", resume);
+    const gestures = ["pointerdown", "touchend", "click", "keydown"];
+    for (const gesture of gestures) window.addEventListener(gesture, resume, true);
     syncPlayback();
     resume();
 
     return () => {
-      window.removeEventListener("click", resume);
-      window.removeEventListener("keydown", resume);
+      audio.current = null;
+      for (const gesture of gestures) window.removeEventListener(gesture, resume, true);
       context.removeEventListener("statechange", syncPlayback);
       if (stop) stop();
       else void context.close();
@@ -96,15 +98,19 @@ export function SoundToggle() {
       type="button"
       className="sound"
       onClick={() => {
+        if (enabled && !playing) {
+          void audio.current?.resume().catch(() => {});
+          return;
+        }
         setPlaying(false);
         setEnabled((value) => !value);
       }}
-      title={enabled && !playing ? "Music will start after interaction" : "Toggle ambient music"}
-      aria-pressed={enabled}
+      title={enabled && !playing ? "Play ambient music" : "Toggle ambient music"}
+      aria-pressed={playing}
       data-playing={playing}
     >
       <span className="wave" aria-hidden="true"><i /><i /><i /><i /><i /></span>
-      Sound {enabled ? "on" : "off"}
+      {playing ? "Sound on" : enabled ? "Play sound" : "Sound off"}
     </button>
   );
 }
