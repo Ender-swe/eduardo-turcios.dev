@@ -443,7 +443,7 @@ section article > p, .job-summary, .credential, .project > p, .detail .story {
   .constellation .pixel:nth-child(3) { top: 11%; left: 38%; }
   .constellation .pixel:nth-child(5) { top: 32%; left: 92%; }
   .constellation::before { left: 98%; top: 10%; width: 14vw; }
-  .constellation::after { left: 55%; top: 6%; width: 16vw; }
+  .constellation::after { left: 43%; top: 7%; width: 14vw; }
   .job { display: flex; flex-direction: column; gap: 1.25rem; }
   .job-time { display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; }
   .job-time p:first-child { margin-bottom: 0; }
