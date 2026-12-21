@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941">
+  <style>
+    ellipse { fill: url(#reflection); animation: glint 12s ease-in-out infinite; }
+    @keyframes glint {
+      0%, 30%, 100% { opacity: 0; }
+      15% { opacity: .24; }
+    }
+  </style>
+  <defs>
+    <radialGradient id="reflection">
+      <stop offset="25%" stop-color="white"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="790" cy="491" rx="5" ry="4" style="animation-delay:-4.6s"/>
+  <ellipse cx="852" cy="526" rx="5" ry="4" style="animation-delay:-9s"/>
+  <ellipse cx="943" cy="564" rx="5" ry="4" style="animation-delay:-1.5s"/>
+  <ellipse cx="1119" cy="447" rx="4" ry="5" style="animation-delay:-6.1s"/>
+  <ellipse cx="1191" cy="392" rx="5" ry="4" style="animation-delay:-.2s"/>
+  <ellipse cx="1250" cy="467" rx="5" ry="4" style="animation-delay:-10.6s"/>
+  <ellipse cx="1460" cy="446" rx="4" ry="5" style="animation-delay:-3s"/>
+  <ellipse cx="1551" cy="500" rx="5" ry="4" style="animation-delay:-7.4s"/>
+</svg>

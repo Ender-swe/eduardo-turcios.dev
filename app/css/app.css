@@ -222,7 +222,21 @@ a:hover, button:hover { color: var(--accent); }
   inset: 0;
   pointer-events: none;
 }
-.sky { background: var(--rooftop) 84% 50% / cover no-repeat; }
+.sky {
+  --sky-position: 84% 50%;
+  background: var(--rooftop) var(--sky-position) / cover no-repeat;
+}
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  .sky::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    mix-blend-mode: screen;
+    /* The mask and rooftop share the same window coordinates and crop. */
+    mask: url("/images/rooftop-glints.svg") var(--sky-position) / cover no-repeat;
+  }
+}
 .sky::after {
   content: "";
   z-index: 0;
@@ -531,7 +545,7 @@ section article > p, .job-summary, .credential, .project > p, .detail .story {
 .story p + p { margin-top: 1rem; }
 
 @media (min-aspect-ratio: 2/1) {
-  .sky { background-position: center 38%; }
+  .sky { --sky-position: center 38%; }
 }
 @media (max-width: 1120px) {
   .wrap { width: 88%; }
@@ -544,7 +558,7 @@ section article > p, .job-summary, .credential, .project > p, .detail .story {
   .socials { gap: 1.1rem; }
 }
 @media (max-aspect-ratio: 7/5) and (min-width: 761px) {
-  .sky { top: auto; height: min(94%, 76vw); background-position: 93% 50%; }
+  .sky { top: auto; height: min(94%, 76vw); --sky-position: 93% 50%; }
   .sky::after {
     background: linear-gradient(180deg, #0e102c, transparent 25%, transparent 77%, #090a1aeb),
                 linear-gradient(90deg, #0a0b1ce8, #0a0b1ccf 34%, #0a0b1c99 43%, transparent 58%);
@@ -597,7 +611,7 @@ section article > p, .job-summary, .credential, .project > p, .detail .story {
   .actions { gap: .75rem; }
   .actions .button { min-height: 3rem; padding-inline: 1rem; gap: .55rem; font-size: .95rem; }
   .actions .pixel { width: 1.1rem; height: 1.1rem; }
-  .sky { top: auto; height: 57%; background-position: 95% 50%; }
+  .sky { top: auto; height: 57%; --sky-position: 95% 50%; }
   .sky::after { background: linear-gradient(180deg, #0e102c, #0e102c99 13%, transparent 33%, transparent 71%, #090a1afe 99%); }
   .hero-base { bottom: max(1.15rem, env(safe-area-inset-bottom)); }
   .location { display: none; }
