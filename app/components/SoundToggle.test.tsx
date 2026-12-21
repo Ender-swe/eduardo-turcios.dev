@@ -2,7 +2,10 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { SoundToggle } from './SoundToggle';
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
 
 it('hides the sound control without Web Audio', () => {
   vi.stubGlobal('AudioContext', undefined);
@@ -11,11 +14,20 @@ it('hides the sound control without Web Audio', () => {
 });
 
 function mockAudio(state: 'running' | 'suspended') {
+  const notes: { time: number; frequency: number }[] = [];
   const context = Object.assign(new EventTarget(), {
+    notes,
     state,
     currentTime: 0,
+    sampleRate: 100,
     resume: vi.fn().mockResolvedValue(undefined),
     close: vi.fn().mockResolvedValue(undefined),
+    createBuffer: (_channels: number, length: number) => ({
+      getChannelData: () => new Float32Array(length),
+    }),
+    createConvolver: () => ({ connect: vi.fn() }),
+    createStereoPanner: () => ({ pan: { value: 0 }, connect: vi.fn() }),
+    createPeriodicWave: vi.fn(),
     createGain: () => ({
       connect: vi.fn(),
       gain: {
@@ -28,8 +40,12 @@ function mockAudio(state: 'running' | 'suspended') {
     }),
     createOscillator: vi.fn(() => ({
       frequency: { value: 0 },
+      detune: { value: 0 },
+      setPeriodicWave: vi.fn(),
       connect: (node: GainNode) => node,
-      start: vi.fn(),
+      start(time: number) {
+        notes.push({ time, frequency: this.frequency.value });
+      },
       stop: vi.fn(),
     })),
   });
@@ -49,6 +65,32 @@ it('starts music immediately when autoplay is allowed', () => {
   render(<SoundToggle />);
   expect(context.createOscillator).toHaveBeenCalled();
   expect(screen.getByRole('button', { name: 'Sound on' })).toHaveAttribute('aria-pressed', 'true');
+});
+
+it('repeats the opening after 16 bars and stops scheduling when muted', () => {
+  vi.useFakeTimers();
+  const context = mockAudio('running');
+  render(<SoundToggle />);
+  const button = screen.getByRole('button', { name: 'Sound on' });
+  const opening = context.notes.slice();
+  const loopSeconds = 16 * 4 * (60 / 88);
+  for (let second = 1; second <= loopSeconds; second++) {
+    context.currentTime = second;
+    vi.advanceTimersByTime(1000);
+  }
+  expect(context.notes.slice(-opening.length)).toEqual(
+    opening.map(({ time, frequency }) => ({
+      time: expect.closeTo(time + loopSeconds, 4),
+      frequency,
+    })),
+  );
+
+  const noteCount = context.notes.length;
+  fireEvent.click(button);
+  context.currentTime += 10;
+  vi.advanceTimersByTime(10000);
+  expect(context.notes).toHaveLength(noteCount);
+  expect(context.close).toHaveBeenCalledOnce();
 });
 
 it('retries blocked playback on the first sound click and respects mute', () => {
