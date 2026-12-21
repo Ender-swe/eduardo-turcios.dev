@@ -16,7 +16,7 @@
   --text: #c4c4d6;
   --line: #ffffff26;
   --rooftop: url("/images/rooftop.webp");
-  --boots: url("/images/rooftop-boots.svg");
+  --boots: url("/images/rooftop-boots.svg#dark-still");
   --nav-height: clamp(5rem, 10.5vh, 6.75rem);
   /* Scale from 100% at 768px to 140% at 1280px with the default 16px font. */
   font-size: clamp(100%, 40% + 1.25vw, 140%);
@@ -52,6 +52,7 @@ a:hover, button:hover { color: var(--accent); }
   --selection: var(--accent);
   --line: #173c722e;
   --rooftop: url("/images/rooftop-day.webp");
+  --boots: url("/images/rooftop-boots.svg");
   --sky: #edf7ff;
 }
 [data-theme="light"] :is(.bio, .credential p + p, .intro, .location span) { color: var(--text); }
@@ -79,7 +80,8 @@ a:hover, button:hover { color: var(--accent); }
 [data-theme="light"] .constellation { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-group(root) { animation-duration: .4s; }
-  :root { --boots: url("/images/rooftop-boots.svg#pair"); }
+  :root { --boots: url("/images/rooftop-boots.svg#dark"); }
+  :root[data-theme="light"] { --boots: url("/images/rooftop-boots.svg#light"); }
   [data-theme="light"] .sky { --flights: url("/images/rooftop-flights.svg"); }
 }
 [data-theme="light"] .sky::after {
