@@ -20,8 +20,8 @@ describe("Hero", () => {
     render(<Hero profile={{ ...profile, name: "Test Van Dale" }} />);
     expect(document.getElementById("hero")).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Test Van Dale");
-    expect(screen.getByText(/software engineer/i)).toBeVisible();
-    expect(screen.getByText(/Marine Corps veteran/)).toBeVisible();
+    expect(screen.getByText("Software engineer", { selector: ".titles span" })).toBeVisible();
+    expect(screen.getByText(/Marine Corps veteran building web apps/)).toBeVisible();
   });
 
   it("opens the configured resume in a new tab", () => {

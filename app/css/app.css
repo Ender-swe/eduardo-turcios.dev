@@ -266,17 +266,34 @@ a:hover, button:hover { color: var(--accent); }
 .eyebrow {
   display: flex;
   width: fit-content;
-  animation: terminal-reveal .46s steps(20) backwards;
   align-items: center;
-  gap: .9rem;
+  gap: .45rem;
   color: var(--accent);
   font: 650 clamp(.875rem, 1.06vw, 1.125rem)/1.25 var(--font-mono);
   letter-spacing: .135em;
   text-transform: uppercase;
 }
-@keyframes terminal-reveal {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0); }
+.titles { display: grid; white-space: nowrap; }
+.titles > span { grid-area: 1 / 1; width: max-content; }
+.titles > span + span { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .titles > span > span {
+    display: block;
+    box-sizing: content-box;
+    overflow: hidden;
+    border-right: .55em solid currentColor;
+    visibility: hidden;
+    animation: type-title 24s infinite, cursor-blink 1s infinite;
+  }
+}
+/* Each title gets eight seconds to type, hold, and erase. */
+@keyframes type-title {
+  0% { width: 0; visibility: visible; }
+  5%, 30% { width: 100%; visibility: visible; }
+  33%, 100% { width: 0; visibility: hidden; }
+}
+@keyframes cursor-blink {
+  50% { border-color: transparent; }
 }
 .eyebrow .pixel { width: 1.5em; height: 1.5em; }
 .hero-copy h1 {

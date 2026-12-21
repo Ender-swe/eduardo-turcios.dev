@@ -1,5 +1,6 @@
 // A small pixel grid for the wordmark and controls in the skyline.
 const pixels = {
+  prompt: "M5 3h3v2H5zm3 2h2v2H8zm2 2h2v2h-2zM8 9h2v2H8zm-3 2h3v2H5z",
   terminal: "M1 3h3v2H1zm3 2h2v2H4zm2 2h2v2H6zM4 9h2v2H4zm-3 2h3v2H1zm7 0h7v2H8z",
   folder: "M1 2h6v1h1v1h7v10H1zm1.5 1.5V6h11v-.5H7v-1H6v-1zm0 4v5h11v-5z",
   document: "M2 1h8v1h1v1h1v1h1v1h1v10H2zm1.5 1.5v11h9v-7h-4v-4zm6.5.7V5h1.8zM5 8h6v1.3H5zm0 2.5h5v1.3H5z",

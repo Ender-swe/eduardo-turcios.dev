@@ -33,10 +33,10 @@ jobs:
         env:
           GITHUB_PAGES: "true"
           PORTFOLIO_EMAIL: ${{ secrets.PORTFOLIO_EMAIL }}
-          PORTFOLIO_RESUME_URL: ${{ vars.PORTFOLIO_RESUME_URL }}
-          PORTFOLIO_NAME: ${{ vars.PORTFOLIO_NAME }}
-          PORTFOLIO_USERNAME: ${{ vars.PORTFOLIO_USERNAME }}
-          PORTFOLIO_LINKEDIN_URL: ${{ vars.PORTFOLIO_LINKEDIN_URL }}
+          PORTFOLIO_RESUME_URL: ${{ secrets.PORTFOLIO_RESUME_URL }}
+          PORTFOLIO_NAME: ${{ secrets.PORTFOLIO_NAME }}
+          PORTFOLIO_USERNAME: ${{ secrets.PORTFOLIO_USERNAME }}
+          PORTFOLIO_LINKEDIN_URL: ${{ secrets.PORTFOLIO_LINKEDIN_URL }}
         run: npm run build
 
       - name: Verify Pages output

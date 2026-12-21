@@ -6,6 +6,8 @@ import { useEffect, useState } from "react";
 import type { Profile } from "~/load-context";
 import { GitHubIcon, LinkedInIcon, MailIcon, Pixel } from "./Icons";
 
+const titles = ["Software engineer", "Full-stack developer", "Marine Corps veteran"];
+
 function HoustonTime() {
   const [time, setTime] = useState("");
   useEffect(() => {
@@ -51,7 +53,20 @@ export function Hero({ profile }: { profile: Profile }) {
       </div>
       <div className="wrap hero-inner">
         <div className="hero-copy">
-          <p className="eyebrow"><Pixel icon="terminal" /> Software engineer</p>
+          <p className="eyebrow">
+            <Pixel icon="prompt" />
+            <span className="sr-only">{titles[0]}</span>
+            <span className="titles" aria-hidden="true">
+              {titles.map((title, index) => (
+                <span key={title}>
+                  <span style={{
+                    animationDelay: `${index * 8}s, 0s`,
+                    animationTimingFunction: `steps(${title.length}), step-end`,
+                  }}>{title}</span>
+                </span>
+              ))}
+            </span>
+          </p>
           <h1>
             <span className="name-line"><span>{firstName}</span></span>{" "}
             <span className="name-line"><span>{rest.join(" ")}</span></span>
