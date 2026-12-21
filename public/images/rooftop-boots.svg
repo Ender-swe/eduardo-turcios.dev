@@ -1,13 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941">
   <style>
+    .left .boot { filter: brightness(.83); }
     /* Follow the page's color-scheme and keep the sunset rim light bright. */
     @media (prefers-color-scheme: dark) {
       #pair use { filter: brightness(.55); }
     }
-    #pair:target { animation: sway 6s ease-in-out infinite alternate; }
+    /* A gust moves both boots. The longer lace and the toes follow a little later. */
+    #pair { --ease: cubic-bezier(.37, 0, .63, 1); }
+    #pair:target .left, #pair:target .right, #pair:target .boot {
+      --arc: 5deg;
+      animation: sway 11s var(--ease) -1.2s infinite;
+    }
+    #pair:target .right { --arc: 4deg; animation-delay: -.94s; }
+    #pair:target .left .boot { --arc: 2deg; animation-delay: -.86s; }
+    #pair:target .right .boot { --arc: 1.5deg; animation-delay: -.52s; }
     @keyframes sway {
-      from { transform: rotate(-2deg); }
-      to { transform: rotate(2deg); }
+      0%, 100% { rotate: var(--arc); }
+      17% { rotate: calc(-.8 * var(--arc)); }
+      33% { rotate: calc(.55 * var(--arc)); }
+      49% { rotate: calc(-.35 * var(--arc)); }
+      65% { rotate: calc(.25 * var(--arc)); }
+      82% { rotate: calc(-.6 * var(--arc)); }
+    }
+
+    /* Keep the loaded laces almost straight, with a slight bow as they turn. */
+    #pair:target .left .lace path { animation: flex-left 11s var(--ease) -1.2s infinite; }
+    #pair:target .right .lace path { animation: flex-right 11s var(--ease) -.94s infinite; }
+    @keyframes flex-left {
+      0%, 33%, 65%, 100% { d: path("M0 0Q-11.5 25 -29 47"); }
+      17%, 49%, 82% { d: path("M0 0Q-14 24 -29 47"); }
+    }
+    @keyframes flex-right {
+      0%, 33%, 65%, 100% { d: path("M0 0Q14.5 32 30 63"); }
+      17%, 49%, 82% { d: path("M0 0Q11.5 33 30 63"); }
     }
   </style>
   <defs>
@@ -82,18 +107,35 @@
   <path d="M0 29Q836 318 1672 115" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
   <g transform="translate(1179 189)">
     <g id="pair">
-      <path fill="none" stroke="#281623" stroke-width="3.5" d="M-42 39L-3-4h5l39 59M-6 2l10 3M-2 6l8-4"/>
-      <path fill="none" stroke="#ffbe6a" stroke-width="1.5" d="M-43 38L-5 0M1-4l3 7 36 53"/>
-      <g transform="translate(-42 39) rotate(-8) scale(-1 1) translate(-36 -6)">
-        <use href="#boot"/>
-        <use href="#ega" transform="translate(23 46) scale(-.82 .82)"/>
-        <path fill="none" stroke="#ffcd70" stroke-width="2" d="M41 8l2 22m19 21 5 2 17 3 4 4v4"/>
+      <g class="left">
+        <g transform="translate(-29 47)">
+          <g class="boot" transform="rotate(-11) scale(-.96 .96) translate(-36 -6)">
+            <use href="#boot"/>
+            <use href="#ega" transform="translate(23 46) scale(-.82 .82)"/>
+            <path fill="none" stroke="#ffcd70" stroke-width="2" d="M41 8l2 22m19 21 5 2 17 3 4 4v4"/>
+          </g>
+        </g>
+        <g class="lace" fill="none">
+          <path stroke="#281623" stroke-width="3.5" d="M0 0Q-13 24.5 -29 47"/>
+          <path stroke="#ffbe6a" stroke-width="1.5" transform="translate(-.7 -.6)" d="M0 0Q-13 24.5 -29 47"/>
+        </g>
       </g>
-      <g transform="translate(41 55) rotate(6) translate(-36 -6)">
-        <use href="#boot"/>
-        <use href="#ega" transform="translate(7 46) scale(.82)"/>
-        <path fill="none" stroke="#ffd477" stroke-width="2" d="M5 17V9l3-3 20-5M6 20l1 20-5 23"/>
+      <g class="right">
+        <g transform="translate(30 63)">
+          <g class="boot" transform="rotate(9) translate(-36 -6)">
+            <use href="#boot"/>
+            <use href="#ega" transform="translate(7 46) scale(.82)"/>
+            <path fill="none" stroke="#ffd477" stroke-width="2" d="M5 17V9l3-3 20-5M6 20l1 20-5 23"/>
+          </g>
+        </g>
+        <g class="lace" fill="none">
+          <path stroke="#281623" stroke-width="3.5" d="M0 0Q13 32.5 30 63"/>
+          <path stroke="#ffbe6a" stroke-width="1.5" transform="translate(-.7 .5)" d="M0 0Q13 32.5 30 63"/>
+        </g>
       </g>
+      <path fill="none" stroke="#281623" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"
+        d="M-5 2l2-6h5l3 7M-6 2l10 3M-2 6l8-4"/>
+      <path fill="none" stroke="#ffbe6a" stroke-width="1.5" d="M-5 1l2-5h3M-2 5l6-3"/>
     </g>
   </g>
 </svg>
