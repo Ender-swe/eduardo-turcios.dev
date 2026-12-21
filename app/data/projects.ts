@@ -31,6 +31,19 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "cueia",
+    name: "cueia.io",
+    description: "A personal workspace in development for delegating tasks to an AI assistant and reviewing the results.",
+    image: "/images/cueia.webp",
+    repository: "https://github.com/Ender-swe/cueia.io",
+    tech: ["React", "Go", "PostgreSQL", "TypeScript", "Clerk", "Docker"],
+    bullets: [
+      "Users sign in with Clerk to open a private sample workspace. The React dashboard lets them browse files, preview PDFs, and check tasks.",
+      "The Go API stores workspace records in PostgreSQL so users can pick up where they left off after a server restart.",
+      "One planned workflow lets users ask the assistant to fill out a PDF from an email, then review the attachment and approve the reply before it goes out.",
+    ],
+  },
+  {
     slug: "uber-dapp",
     name: "Uber Dapp",
     description: "A rideshare app that connects riders and drivers in real time and accepts cryptocurrency payments.",

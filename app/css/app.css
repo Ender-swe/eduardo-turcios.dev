@@ -573,6 +573,13 @@ section article > p, .job-summary, .credential, .project > p, .detail .story {
 @media (min-aspect-ratio: 2/1) {
   .sky { --sky-position: center 38%; }
 }
+@media (width > 950px) {
+  #projects > .project-grid { grid-template-columns: repeat(2, 1fr); align-items: start; }
+}
+@media (min-width: 1280px) {
+  #projects > .project-grid { grid-template-columns: repeat(4, 1fr); }
+  #projects > .project-grid h3 { font-size: min(1.55vw, 1.625rem); }
+}
 @media (max-width: 1120px) {
   .wrap { width: 88%; }
   .intro { max-width: min(42vw, 24em); }

@@ -14,13 +14,15 @@ function renderProjects() {
 }
 
 describe("Projects", () => {
-  it("features the three resume projects, with the remaining work in a disclosure", async () => {
+  it("shows selected projects before the remaining work is expanded", async () => {
     renderProjects();
     expect(document.getElementById("projects")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /selected projects/i, level: 2 })).toBeVisible();
-    for (const title of ["MelloClean", "Uber Dapp", "Grace Shopper Lime"]) {
-      expect(screen.getByText(title)).toBeVisible();
-    }
+    const titles = screen.getAllByRole("heading", { level: 3 }).filter((heading) => !heading.closest("details"));
+    expect(titles.map((heading) => heading.textContent)).toEqual([
+      "MelloClean", "cueia.io", "Uber Dapp", "Grace Shopper Lime",
+    ]);
+    for (const title of titles) expect(title).toBeVisible();
     expect(screen.getByText("Heartbeat Detector")).not.toBeVisible();
     await userEvent.click(screen.getByText("More projects"));
     expect(screen.getByText("Heartbeat Detector")).toBeVisible();
