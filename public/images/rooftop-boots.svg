@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941">
+  <style>
+    /* Follow the page's color-scheme and keep the sunset rim light bright. */
+    @media (prefers-color-scheme: dark) {
+      #pair use { filter: brightness(.55); }
+    }
+    #pair:target { animation: sway 6s ease-in-out infinite alternate; }
+    @keyframes sway {
+      from { transform: rotate(-2deg); }
+      to { transform: rotate(2deg); }
+    }
+  </style>
+  <defs>
+    <linearGradient id="rim">
+      <stop offset=".35" stop-color="#ec6554" stop-opacity="0"/>
+      <stop offset=".64" stop-color="#ff9653" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#ee5766" stop-opacity=".2"/>
+    </linearGradient>
+    <linearGradient id="suede" x2="0" y2="1">
+      <stop stop-color="#e1ad6a"/>
+      <stop offset=".48" stop-color="#a66a43"/>
+      <stop offset=".8" stop-color="#d69958"/>
+      <stop offset="1" stop-color="#ad6d42"/>
+    </linearGradient>
+    <!-- Eagle, Globe, and Anchor stamped into the heel -->
+    <g id="ega" fill="#412124">
+      <path d="M7 1h5v1H9v1l2 1 2-1 6 3-7 1-2-1 1 3H7l1-3-2 1-6-1 6-3 2 1V2H6z"/>
+      <g fill="none" stroke="#412124">
+        <circle cx="2.5" cy="9" r="1.5" stroke-width="1.3"/>
+        <path d="M3 10l14 8M1 13l5-6M12 19q7 1 5-6" stroke-width="1.7"/>
+        <circle cx="9" cy="13" r="5.5" stroke-width="1.5" fill="#cd9152"/>
+        <path d="M4 11h10M4 13h10M5 15h8"/>
+      </g>
+      <path d="M5 10l3-2h4l-2 3-2 1 4 2-3 4v-3l-2-2zm10 4 1-4 4 4zm-5 4 4-1-1 4z"/>
+    </g>
+    <g id="hook">
+      <path fill="#492d29" d="M-2-2h4v1h3v2H2v2h-4z"/>
+      <path fill="#e7c48b" d="M-2-2h3v1h4v1H1v1h-3z"/>
+    </g>
+    <g id="eyelet">
+      <circle r="2.6" fill="#fadd9e"/>
+      <circle r="1.8" fill="#47212a"/>
+      <path stroke="#ffdc9d" stroke-width="1.6" d="M0 0l3-4"/>
+    </g>
+    <g id="boot" stroke-linejoin="round">
+      <!-- Padded collar, tongue and canvas side panels -->
+      <path fill="url(#suede)" stroke="#2a1823" stroke-width="2.5"
+        d="M2 63l5-23L5 18H4V9l4-3 21-5 3 1 3-2h5l3 15 1 20 5 6 14 10 5 2 16 3 4 4 1 5-25 6H12z"/>
+      <path fill="#744131" d="M30 3l9-1 3 14 1 19 4 6-13-1z"/>
+      <path fill="#92603e" stroke="#693730" stroke-width="2"
+        d="M6 16l9-4q11 7 13 24l-7 10-13-3zm15 50 9-12q8-4 31 10l1 5-20-5z"/>
+      <path fill="#b7804e" d="M8 17l7-3 5 6 4 13-3 7-3 3-8-2z"/>
+      <path fill="#804431" d="M6 15l10-5 14 2 1 5-13-5-12 5zM38 56l16 4 8 4 2 5h-3l-1-4z"/>
+      <path fill="none" stroke="#73402f" stroke-width="2" d="M7 40q0 4 21 5l2 3-10 19M65 55q9 2 10 12"/>
+      <path fill="none" stroke="#ffd483" stroke-dasharray="2 1" d="M7 42q2 3 20 4l1 2-10 19M8 14l8-3 11 2M67 54l14 2"/>
+
+      <!-- Lace guard, speed hooks and instep -->
+      <path fill="url(#suede)" stroke="#673428" stroke-width="1.8"
+        d="M27 2l12 3v28l-5 6 9-3 23 17-3 4-30-12-4-4z"/>
+      <path fill="none" stroke="#ffce82" stroke-dasharray="2 1" d="M29 4l2 36 3 3 28 12"/>
+      <path fill="none" stroke="#f5ca8f" stroke-width="1.8" d="M39 6l5 5-5 4 5 4-5 4 6 4-6 4 6 5"/>
+      <use href="#hook" x="36" y="6"/>
+      <use href="#hook" x="36" y="15"/>
+      <use href="#hook" x="36" y="23"/>
+      <use href="#hook" x="36" y="31"/>
+      <use href="#eyelet" x="41" y="40"/>
+      <use href="#eyelet" x="47" y="44"/>
+      <use href="#eyelet" x="53" y="48"/>
+      <use href="#eyelet" x="60" y="52"/>
+      <path fill="none" stroke="#f5ca8f" stroke-width="1.5" d="M44 36l3 4h3l3 4h3l3 4h4l2 5"/>
+      <path stroke="#542927" stroke-width="2" stroke-dasharray="2 2" d="M43 51l10 4m-11-1 10 4"/>
+
+      <!-- Curved welt and lug sole -->
+      <path fill="#814937" stroke="#281827" stroke-width="2.5"
+        d="M2 62q24 7 35 1l6-1 17 5q18 1 29-5v8l-4 5h-4v2h-5v-2h-3v3h-5v-2h-3v2h-5v-2h-3v2h-5v-3h-4v2h-5v-3H32v2h-5v-2h-3v3h-5v-2h-3v2h-5v-3H6l-4-5z"/>
+      <path fill="none" stroke="#d4995a" stroke-width="2" d="M3 64q23 7 35 1l5-1 17 5q18 1 28-5"/>
+      <path fill="none" stroke="#452333" stroke-width="2.5" d="M8 68l2 6m6-5 1 6m6-6 1 6m6-7 1 6m11-7-1 6m8-4-1 6m8-4 1 5m7-5 1 5m8-6-1 5m9-6-2 6"/>
+    </g>
+  </defs>
+
+  <path d="M0 26Q836 315 1672 112" fill="none" stroke="#100e23" stroke-width="4.5"/>
+  <path d="M0 29Q836 318 1672 115" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+  <g transform="translate(1179 189)">
+    <g id="pair">
+      <path fill="none" stroke="#281623" stroke-width="3.5" d="M-42 39L-3-4h5l39 59M-6 2l10 3M-2 6l8-4"/>
+      <path fill="none" stroke="#ffbe6a" stroke-width="1.5" d="M-43 38L-5 0M1-4l3 7 36 53"/>
+      <g transform="translate(-42 39) rotate(-8) scale(-1 1) translate(-36 -6)">
+        <use href="#boot"/>
+        <use href="#ega" transform="translate(23 46) scale(-.82 .82)"/>
+        <path fill="none" stroke="#ffcd70" stroke-width="2" d="M41 8l2 22m19 21 5 2 17 3 4 4v4"/>
+      </g>
+      <g transform="translate(41 55) rotate(6) translate(-36 -6)">
+        <use href="#boot"/>
+        <use href="#ega" transform="translate(7 46) scale(.82)"/>
+        <path fill="none" stroke="#ffd477" stroke-width="2" d="M5 17V9l3-3 20-5M6 20l1 20-5 23"/>
+      </g>
+    </g>
+  </g>
+</svg>

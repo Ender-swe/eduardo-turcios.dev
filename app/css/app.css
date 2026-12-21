@@ -16,6 +16,7 @@
   --text: #c4c4d6;
   --line: #ffffff26;
   --rooftop: url("/images/rooftop.webp");
+  --boots: url("/images/rooftop-boots.svg");
   --nav-height: clamp(5rem, 10.5vh, 6.75rem);
   font-family: var(--font-sans);
   color: var(--foreground);
@@ -76,8 +77,8 @@ a:hover, button:hover { color: var(--accent); }
 [data-theme="light"] .constellation { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-group(root) { animation-duration: .4s; }
-  /* Both layers share the same dimensions, so the flight paths follow the crop. */
-  [data-theme="light"] .sky { background-image: url("/images/rooftop-flights.svg"), var(--rooftop); }
+  :root { --boots: url("/images/rooftop-boots.svg#pair"); }
+  [data-theme="light"] .sky { --flights: url("/images/rooftop-flights.svg"); }
 }
 [data-theme="light"] .sky::after {
   background:
@@ -86,13 +87,7 @@ a:hover, button:hover { color: var(--accent); }
     radial-gradient(ellipse 40% 46% at 23% 65%, var(--sky) 34%, #edf7ffce 55%, transparent 88%),
     linear-gradient(100deg, var(--sky), #edf7ffe8 24%, #edf7ffb0 37%, transparent 56%);
 }
-[data-theme="light"] #contact {
-  background:
-    linear-gradient(90deg, var(--surface), #f9fbfff2 44%, transparent 80%),
-    linear-gradient(0deg, var(--surface) 9%, transparent 50%, var(--surface) 99%),
-    var(--rooftop) center 53% / cover;
-  box-shadow: none;
-}
+[data-theme="light"] #contact::before { opacity: .75; }
 @media (max-aspect-ratio: 7/5), (max-width: 760px) {
   [data-theme="light"] .sky {
     mask-image: linear-gradient(transparent 1%, black 26%);
@@ -107,9 +102,9 @@ a:hover, button:hover { color: var(--accent); }
       linear-gradient(0deg, var(--surface) 2.5rem, #f9fbffed max(3.5rem, 10%), transparent max(6rem, 24%)),
       linear-gradient(155deg, var(--sky), transparent 40%);
   }
-  [data-theme="light"] #contact {
-    background-position: center, center, 80% 50%;
-    box-shadow: inset 0 0 0 100rem #f9fbff9c;
+  [data-theme="light"] #contact::before {
+    --footer-position: 80% 50%;
+    opacity: .3;
   }
 }
 
@@ -224,7 +219,11 @@ a:hover, button:hover { color: var(--accent); }
 }
 .sky {
   --sky-position: 84% 50%;
-  background: var(--rooftop) var(--sky-position) / cover no-repeat;
+  /* All three layers share the rooftop's 1672 × 941 canvas and crop. */
+  background-image: var(--boots), var(--flights, none), var(--rooftop);
+  background-position: var(--sky-position);
+  background-size: cover;
+  background-repeat: no-repeat;
 }
 @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
   .sky::before {
@@ -535,8 +534,22 @@ section article > p, .job-summary, .credential, .project > p, .detail .story {
 .credential { display: flex; flex-wrap: wrap; gap: .2rem 1.35rem; }
 .credential p + p { color: #acabc5; }
 #contact {
+  position: relative;
+  isolation: isolate;
   padding: clamp(5rem, 8vw, 10rem) 0 2.3rem;
-  background: linear-gradient(90deg, #0a0b1c 2%, #0a0b1cdf 45%, #0a0b1c2b), linear-gradient(0deg, #0a0b1c, transparent 60%, #0a0b1c), var(--rooftop) center 53% / cover;
+}
+/* Fade the artwork independently of the contact text and links. */
+#contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: .64;
+  background:
+    linear-gradient(90deg, var(--surface) 38%, transparent 82%),
+    linear-gradient(180deg, var(--surface), transparent 42%, var(--surface) 97%),
+    var(--boots) var(--footer-boots, center 26% / cover) no-repeat,
+    var(--rooftop) var(--footer-position, center 38%) / cover;
 }
 #contact h2 { margin-bottom: 1.4rem; }
 .email-row { position: relative; display: flex; align-items: center; gap: .5rem; }
@@ -644,7 +657,7 @@ section article > p, .job-summary, .credential, .project > p, .detail .story {
   .actions { gap: .75rem; }
   .actions .button { min-height: 3rem; padding-inline: 1rem; gap: .55rem; font-size: .95rem; }
   .actions .pixel { width: 1.1rem; height: 1.1rem; }
-  .sky { top: auto; height: 57%; --sky-position: 95% 50%; }
+  .sky { top: auto; height: 49svh; --sky-position: 95% 25%; }
   .sky::after { background: linear-gradient(180deg, #0e102c, #0e102c99 13%, transparent 33%, transparent 71%, #090a1afe 99%); }
   .hero-base { bottom: max(1.15rem, env(safe-area-inset-bottom)); }
   .location { display: none; }
@@ -658,7 +671,12 @@ section article > p, .job-summary, .credential, .project > p, .detail .story {
   .job-time { display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; }
   .job-time p:first-child { margin-bottom: 0; }
   .background { grid-template-columns: 1fr; gap: 3.3rem; margin-top: 3rem; }
-  #contact { padding-bottom: calc(9rem + env(safe-area-inset-bottom)); background-position: center, center, 80% 50%; box-shadow: inset 0 0 0 100rem #0a0b1c60; }
+  #contact { padding-bottom: calc(9rem + env(safe-area-inset-bottom)); }
+  #contact::before {
+    --footer-position: 80% 50%;
+    --footer-boots: 55% top / max(100%, 38rem) auto;
+    opacity: .4;
+  }
   .foot-row { gap: 1.5rem; padding-right: 0; }
   .foot-row .brand { display: none; }
   .detail { padding-top: 7rem; }
@@ -676,7 +694,7 @@ section article > p, .job-summary, .credential, .project > p, .detail .story {
 @media (max-height: 740px) and (max-width: 760px) {
   .hero-inner { min-height: 100svh; padding-top: calc(var(--nav-height) + 1rem); padding-bottom: max(15rem, 38svh); }
   .intro { margin-block: .95rem 1.2rem; }
-  .sky { height: min(50%, max(18rem, 49svh)); }
+  .sky { height: max(16rem, 41svh); }
 }
 @media (max-width: 370px) {
   .hero-copy h1 { font-size: 17vw; }
