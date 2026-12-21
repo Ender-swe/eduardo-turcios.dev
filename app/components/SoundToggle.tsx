@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from 'react';
 
 // A quiet, looping electric-piano progression. Schedule with the audio clock
 // so the notes stay in time even when animation frames are slow.
@@ -20,10 +20,14 @@ function playSkyline(context: AudioContext) {
   }
 
   const chords = [
-    [41, 57, 60, 64, 67], [40, 55, 59, 62, 67],
-    [38, 53, 57, 60, 64], [43, 53, 57, 60, 62],
-    [41, 57, 60, 64, 67], [40, 55, 59, 62, 67],
-    [45, 55, 59, 60, 64], [43, 53, 59, 62, 69],
+    [41, 57, 60, 64, 67],
+    [40, 55, 59, 62, 67],
+    [38, 53, 57, 60, 64],
+    [43, 53, 57, 60, 62],
+    [41, 57, 60, 64, 67],
+    [40, 55, 59, 62, 67],
+    [45, 55, 59, 60, 64],
+    [43, 53, 59, 62, 69],
   ];
   let bar = 0;
   let next = context.currentTime;
@@ -67,18 +71,18 @@ export function SoundToggle() {
 
     // Browsers can leave resume() pending until a user gesture.
     function resume(event?: Event) {
-      if (event?.target instanceof Element && event.target.closest(".sound")) return;
-      if (context.state === "suspended") void context.resume().catch(() => {});
+      if (event?.target instanceof Element && event.target.closest('.sound')) return;
+      if (context.state === 'suspended') void context.resume().catch(() => {});
     }
 
     function syncPlayback() {
-      const running = context.state === "running";
+      const running = context.state === 'running';
       setPlaying(running);
       if (running) stop ??= playSkyline(context);
     }
 
-    context.addEventListener("statechange", syncPlayback);
-    const gestures = ["pointerdown", "touchend", "click", "keydown"];
+    context.addEventListener('statechange', syncPlayback);
+    const gestures = ['pointerdown', 'touchend', 'click', 'keydown'];
     for (const gesture of gestures) window.addEventListener(gesture, resume, true);
     syncPlayback();
     resume();
@@ -86,7 +90,7 @@ export function SoundToggle() {
     return () => {
       audio.current = null;
       for (const gesture of gestures) window.removeEventListener(gesture, resume, true);
-      context.removeEventListener("statechange", syncPlayback);
+      context.removeEventListener('statechange', syncPlayback);
       if (stop) stop();
       else void context.close();
     };
@@ -95,8 +99,8 @@ export function SoundToggle() {
   if (!supported) return null;
   return (
     <button
-      type="button"
-      className="sound"
+      type='button'
+      className='sound'
       onClick={() => {
         if (enabled && !playing) {
           void audio.current?.resume().catch(() => {});
@@ -105,12 +109,18 @@ export function SoundToggle() {
         setPlaying(false);
         setEnabled((value) => !value);
       }}
-      title={enabled && !playing ? "Play ambient music" : "Toggle ambient music"}
+      title={enabled && !playing ? 'Play ambient music' : 'Toggle ambient music'}
       aria-pressed={playing}
       data-playing={playing}
     >
-      <span className="wave" aria-hidden="true"><i /><i /><i /><i /><i /></span>
-      <span className="sr-only">{playing ? "Sound on" : enabled ? "Play sound" : "Sound off"}</span>
+      <span className='wave' aria-hidden='true'>
+        <i />
+        <i />
+        <i />
+        <i />
+        <i />
+      </span>
+      <span className='sr-only'>{playing ? 'Sound on' : enabled ? 'Play sound' : 'Sound off'}</span>
     </button>
   );
 }

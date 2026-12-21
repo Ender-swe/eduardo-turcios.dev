@@ -10,7 +10,10 @@ export function ThemeToggle() {
   const { theme, toggle } = useTheme();
 
   function switchTheme() {
-    if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (
+      !document.startViewTransition ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
       toggle();
       return;
     }
