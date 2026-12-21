@@ -16,10 +16,11 @@ function HoustonTime() {
       timeZone: "America/Chicago",
       hour: "numeric",
       minute: "2-digit",
+      second: "2-digit",
     });
     const update = () => setTime(formatter.format(new Date()));
     update();
-    const interval = window.setInterval(update, 1000 * 10);
+    const interval = window.setInterval(update, 1000);
     return () => window.clearInterval(interval);
   }, []);
 
