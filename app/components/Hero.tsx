@@ -4,6 +4,7 @@
  */
 import { useEffect, useState } from "react";
 import type { Profile } from "~/load-context";
+import { ActionLink } from "./ActionLink";
 import { GitHubIcon, LinkedInIcon, MailIcon, Pixel } from "./Icons";
 
 const titles = ["Software engineer", "Full-stack developer", "Marine Corps veteran"];
@@ -75,11 +76,19 @@ export function Hero({ profile }: { profile: Profile }) {
             Full-stack developer and Marine Corps veteran building web apps with React, TypeScript, and .NET.
           </p>
           <div className="actions">
-            <a className="button primary" href="#projects"><Pixel icon="folder" />View projects</a>
+            <ActionLink className="hero-action" href="#projects" variant="primary" icon="folder">
+              View projects
+            </ActionLink>
             {profile.resumeUrl && (
-              <a className="button secondary" href={profile.resumeUrl} target="_blank" rel="noopener noreferrer">
-                <Pixel icon="document" />Resume
-              </a>
+              <ActionLink
+                className="hero-action"
+                icon="document"
+                href={profile.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Resume
+              </ActionLink>
             )}
           </div>
         </div>

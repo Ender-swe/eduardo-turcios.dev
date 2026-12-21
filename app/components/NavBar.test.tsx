@@ -56,6 +56,21 @@ describe("NavBar", () => {
     expect(toggle).toHaveAttribute("aria-expanded", "false");
   });
 
+  it("keeps the menu open for a cancelled Contact tap and closes it on activation", () => {
+    const toggle = renderNav();
+    const contact = screen.getByRole("link", { name: "Contact" });
+    fireEvent.click(toggle);
+    fireEvent.touchStart(contact);
+    expect(contact).toHaveAttribute("data-pressed");
+    fireEvent.touchCancel(contact);
+    expect(contact).not.toHaveAttribute("data-pressed");
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+
+    contact.addEventListener("click", (event) => event.preventDefault());
+    fireEvent.click(contact);
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+  });
+
   it("returns focus to the toggle on Escape", () => {
     const toggle = renderNav();
     fireEvent.click(toggle);

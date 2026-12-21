@@ -2,7 +2,7 @@
  * @copyright 2026 Eduardo Turcios. All rights reserved.
  * Unauthorized use, reproduction, or distribution of this file is strictly prohibited.
  */
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, it, expect } from "vitest";
 import { profile as defaults } from "~/load-context";
 import { Hero } from "./Hero";
@@ -37,6 +37,23 @@ describe("Hero", () => {
     render(<Hero profile={{ ...profile, resumeUrl: "" }} />);
     expect(screen.queryByRole("link", { name: /resume/i })).toBeNull();
     expect(screen.getByRole("link", { name: "View projects" })).toHaveAttribute("href", "#projects");
+  });
+
+  it("releases touch feedback when a tap ends or is cancelled", () => {
+    render(<Hero profile={{ ...profile, resumeUrl: "https://example.org/resume" }} />);
+    const projects = screen.getByRole("link", { name: "View projects" });
+    const resume = screen.getByRole("link", { name: "Resume" });
+
+    fireEvent.touchStart(projects);
+    expect(projects).toHaveAttribute("data-pressed");
+    expect(resume).not.toHaveAttribute("data-pressed");
+    fireEvent.touchCancel(projects);
+    expect(projects).not.toHaveAttribute("data-pressed");
+
+    fireEvent.touchStart(resume);
+    expect(resume).toHaveAttribute("data-pressed");
+    fireEvent.touchEnd(resume);
+    expect(resume).not.toHaveAttribute("data-pressed");
   });
 
   it("uses the supplied profile for external links and email", () => {

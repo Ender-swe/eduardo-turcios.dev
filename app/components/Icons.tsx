@@ -2,18 +2,37 @@
 const pixels = {
   prompt: "M5 3h3v2H5zm3 2h2v2H8zm2 2h2v2h-2zM8 9h2v2H8zm-3 2h3v2H5z",
   terminal: "M1 3h3v2H1zm3 2h2v2H4zm2 2h2v2H6zM4 9h2v2H4zm-3 2h3v2H1zm7 0h7v2H8z",
-  folder: "M1 2h6v1h1v1h7v10H1zm1.5 1.5V6h11v-.5H7v-1H6v-1zm0 4v5h11v-5z",
-  document: "M2 1h8v1h1v1h1v1h1v1h1v10H2zm1.5 1.5v11h9v-7h-4v-4zm6.5.7V5h1.8zM5 8h6v1.3H5zm0 2.5h5v1.3H5z",
+  folder: (
+    <>
+      <path d="M1 2h6v1h1v1h7v3.5h-1.5v-2H7v-1H6v-1H2.5V14H1z" />
+      <path className="folder-sheet" d="M4 -1h9v8.5H4zm1.5 1.5v1.25h6V.5z" opacity="0" />
+      <path className="folder-flap" d="M1 6h14v8H1zm1.5 1.5v5h11v-5z" />
+    </>
+  ),
+  document: (
+    <>
+      <path d="M2 1h8v1h1v1h1v1h1v1h1v10H2zm1.5 1.5v11h9v-7h-4v-4zm6.5.7V5h1.8z" />
+      <path className="document-line" d="M5 8h6v1.3H5z" />
+      <path className="document-line" d="M5 10.5h5v1.3H5z" />
+    </>
+  ),
   pin: "M5 0h6v1h2v2h1v6h-1v1h-1v1h-1v1h-1v1H9v2H7v-2H6v-1H5v-1H4v-1H3V9H2V3h1V1h2zm1 4v4h4V4z",
   scroll: "M1 3h3v2H1zm3 2h3v2H4zm3 2h2v2H7zm2-2h3v2H9zm3-2h3v2h-3zM1 8h3v2H1zm3 2h3v2H4zm3 2h2v2H7zm2-2h3v2H9zm3-2h3v2h-3z",
   sparkle: "M7 0h2v4h1v2h2v1h4v2h-4v1h-2v2H9v4H7v-4H6v-2H4V9H0V7h4V6h2V4h1z",
-  mail: "M0 2h16v12H0zm2 2v1h2v1h2v1h4V6h2V5h2V4zm0 3v5h12V7h-2v1h-2v1H6V8H4V7z",
+  mail: (
+    <>
+      <path d="M0 2h16v12H0zM2 4h12v8H2z" />
+      <path className="mail-flap" d="M0 4h2v1h2v1h2v1h4V6h2V5h2V4h2v3h-4v1h-2v1H6V8H4V7H0z" />
+      <path className="mail-note" d="M5 5.5h6V7H5zM2 6h2v1.5h2V9h4V7.5h2V6h2v3h-2v1h-2v1H6v-1H4V9H2z" opacity="0" />
+    </>
+  ),
 };
 
 export function Pixel({ icon }: { icon: keyof typeof pixels }) {
+  const glyph = pixels[icon];
   return (
     <svg className="pixel" aria-hidden="true" viewBox="0 0 16 16" width="20" height="20" fill="currentColor" fillRule="evenodd">
-      <path d={pixels[icon]} />
+      {typeof glyph === "string" ? <path d={glyph} /> : glyph}
     </svg>
   );
 }

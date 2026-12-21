@@ -4,7 +4,8 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router";
-import { Monogram, Pixel } from "./Icons";
+import { ActionLink } from "./ActionLink";
+import { Monogram } from "./Icons";
 
 const sections = [
   { id: "hero", label: "Home" },
@@ -70,9 +71,9 @@ export function NavBar() {
         <a href="/#hero" aria-label="Eduardo Turcios home" className="brand" onClick={close}>
           <Monogram />
         </a>
-        <a className="button contact-link" href="/#contact" onClick={close}>
-          <Pixel icon="mail" />Contact
-        </a>
+        <ActionLink className="contact-link" icon="mail" href="/#contact" onClick={close}>
+          Contact
+        </ActionLink>
         <button
           ref={toggle}
           className="menu-toggle"

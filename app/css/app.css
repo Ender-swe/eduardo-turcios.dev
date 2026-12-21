@@ -193,6 +193,8 @@ a:hover, button:hover { color: var(--accent); }
 .contact-link {
   grid-area: 1 / 3;
   justify-self: end;
+}
+.contact-link .button {
   min-height: 2.75rem;
   padding: 0 1.3rem;
   border-color: #ffffff66;
@@ -252,11 +254,10 @@ a:hover, button:hover { color: var(--accent); }
   align-items: center;
 }
 .hero-copy { width: fit-content; }
-.hero-copy .intro, .hero-copy .actions, .hero-base {
+.hero-copy .intro, .hero-base {
   animation: hero-enter .6s cubic-bezier(.22, 1, .36, 1) backwards;
 }
 .hero-copy .intro { animation-delay: .46s; }
-.hero-copy .actions { animation-delay: .56s; }
 .hero-base { animation-delay: .66s; }
 @keyframes hero-enter {
   from { opacity: 0; transform: translateY(1rem); }
@@ -365,6 +366,103 @@ a:hover, button:hover { color: var(--accent); }
   max-width: 25em;
   text-wrap: pretty;
 }
+
+/* Keep the hit area still while the button moves. */
+.action-link {
+  display: flex;
+  border-radius: .55rem;
+  --spring: cubic-bezier(.2, 1.5, .35, 1);
+}
+.action-link .button { pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .action-link { animation: action-enter .55s var(--spring) backwards; }
+  .hero-action { animation-delay: .56s; }
+  .hero-action + .hero-action { animation-delay: .64s; }
+  .action-link .button {
+    transition: transform .4s var(--spring), box-shadow .25s, color .2s, border-color .2s;
+  }
+  .action-link:is(:active, [data-pressed]) .button {
+    transform: translateY(2px) scale(.96);
+    box-shadow: none;
+    transition-duration: .08s;
+  }
+  .action-link .pixel {
+    overflow: visible;
+    transition: transform .4s var(--spring);
+  }
+  .contact-link { --mail-open: 0; }
+  .contact-link:is(:focus-visible, [data-pressed]) { --mail-open: 1; }
+  .contact-link .pixel { transform: translateY(calc(2px * var(--mail-open))); }
+  .contact-link .mail-flap {
+    transform-origin: center 3px;
+    transform: scaleY(calc(1 - 2 * var(--mail-open)));
+    transition: transform .32s cubic-bezier(.4, 0, .2, 1);
+  }
+  .contact-link .mail-note {
+    opacity: var(--mail-open);
+    transform: translateY(calc(2px - 2px * var(--mail-open)));
+    transition: opacity .12s, transform .2s;
+    transition-delay: calc(.13s * var(--mail-open));
+  }
+  .contact-link[data-pressed] .mail-flap { transition-duration: .12s; }
+  .contact-link[data-pressed] .mail-note { transition-delay: .05s; }
+}
+@keyframes action-enter {
+  from { opacity: 0; transform: translateY(1.25rem) scale(.94); }
+}
+@media (hover: hover) {
+  .contact-link:hover { --mail-open: 1; }
+  .action-link .button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .action-link .button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--highlight);
+    transform: translateY(100%);
+    transition: transform .35s cubic-bezier(.22, 1, .36, 1);
+  }
+  .action-link .secondary::before { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  .action-link:is(:hover, :focus-visible) {
+    .button::before { transform: translateY(0); }
+    .primary { border-color: var(--highlight); }
+    .secondary { color: var(--accent); border-color: var(--accent); }
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-action .folder-flap {
+    transform-origin: center 14px;
+    transition: transform .35s var(--spring);
+  }
+  .hero-action .folder-sheet {
+    opacity: 1;
+    transform-origin: center 7.5px;
+    transform: scaleY(0);
+    transition: transform .35s var(--spring);
+  }
+  .action-link:is(:hover, :focus-visible) {
+    &:not(:active, [data-pressed]) .button {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 22px -8px color-mix(in srgb, var(--accent) 40%, transparent);
+    }
+    .folder-flap { transform: skewX(-24deg) scaleY(.85); }
+    .folder-sheet { transform: scaleY(1); transition-delay: .06s; }
+    &.hero-action .secondary .pixel { transform: rotate(-9deg) scale(1.1); }
+    .document-line {
+      transform-box: fill-box;
+      animation: write-line .25s ease-out .08s backwards;
+    }
+    .document-line + .document-line { animation-delay: .18s; }
+  }
+}
+@keyframes write-line {
+  from { transform: scaleX(0); }
+}
+
 .hero-base {
   display: flex;
   align-items: center;
@@ -641,7 +739,8 @@ section article > p, .job-summary, .credential, .project > p, .detail .story {
   .wrap { width: calc(100% - clamp(2.5rem, 12vw, 5.5rem)); }
   .nav-row, .solid .nav-row { display: flex; gap: 1.1rem; height: var(--nav-height); }
   .brand svg { width: 2.8rem; height: auto; }
-  .contact-link { margin-left: auto; min-height: 2.4rem; padding: 0 1rem; font-size: .9rem; }
+  .contact-link { margin-left: auto; }
+  .contact-link .button { min-height: 2.4rem; padding: 0 1rem; font-size: .9rem; }
   .menu-toggle { display: grid; width: 2.6rem; height: 2.75rem; align-content: center; justify-content: center; gap: .45rem; margin-right: -.45rem; }
   .menu-toggle span { width: 1.55rem; height: 2px; background: currentColor; transition: transform .2s; }
   .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(.29rem) rotate(45deg); }
