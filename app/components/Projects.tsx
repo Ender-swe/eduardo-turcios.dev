@@ -11,7 +11,7 @@ export function TechList({ tech }: { tech: string[] }) {
 }
 
 function ProjectCard({ project }: { project: Project }) {
-  const { name, slug, image, description, repository, tech } = project;
+  const { name, slug, image, description, repository, website, tech } = project;
   return (
     <article className="project">
       {image && (
@@ -29,6 +29,11 @@ function ProjectCard({ project }: { project: Project }) {
       </div>
       <p>{description}</p>
       <TechList tech={tech.slice(0, 3)} />
+      {website && (
+        <a className="button" href={website} target="_blank" rel="noopener noreferrer">
+          Visit website
+        </a>
+      )}
     </article>
   );
 }

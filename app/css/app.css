@@ -27,7 +27,7 @@
 ::selection { background-color: var(--selection); color: var(--surface); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 6px; }
 button, summary { cursor: pointer; }
-button, .button {
+button, .button, img {
   -webkit-user-select: none;
   user-select: none;
 }
@@ -465,6 +465,15 @@ h3 { font-weight: 650; font-size: clamp(1.45rem, 1.95vw, 2rem); line-height: 1.1
 .project:has(h3 a:is(:hover, :focus-visible)) .cover::after { transform: none; opacity: 1; }
 .project-heading { display: flex; align-items: center; justify-content: space-between; gap: .65rem; }
 .project h3 a::after { position: absolute; content: ""; inset: 0; }
+.project .button {
+  position: relative;
+  z-index: 1;
+  grid-column: 2;
+  width: fit-content;
+  margin-top: 1rem;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+}
 .repository { z-index: 1; color: var(--text); padding-left: .5rem; }
 section article > p, .job-summary, .credential, .project > p, .detail .story {
   line-height: 1.65;

@@ -38,6 +38,23 @@ describe("Projects", () => {
     }
   });
 
+  it("shows a website button only on cards with a website", async () => {
+    renderProjects();
+    await userEvent.click(screen.getByText("More projects"));
+    for (const { name, website } of projects) {
+      const card = screen.getByRole("heading", { name }).closest("article")!;
+      const link = within(card).queryByRole("link", { name: "Visit website" });
+      if (!website) {
+        expect(link).toBeNull();
+        continue;
+      }
+      expect(link).toBeVisible();
+      expect(link).toHaveAttribute("href", website);
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    }
+  });
+
   it("only offers a source link for documented public repositories", async () => {
     renderProjects();
     await userEvent.click(screen.getByText("More projects"));
