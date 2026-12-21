@@ -1,0 +1,179 @@
+.lost {
+  --scene: url("/images/keyboard-nap.webp");
+  --wall: #060e24;
+  --digit-edge: #ffad68;
+  --digit-shadow: #ae492a;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--wall);
+}
+[data-theme="light"] .lost {
+  --scene: url("/images/keyboard-nap-dawn.webp");
+  --wall: #e3effe;
+  --digit-edge: #4177f3;
+  --digit-shadow: #1446ae;
+}
+.lost-header {
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.lost-header .floating-controls {
+  position: static;
+  display: flex;
+}
+.lost-header button {
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  border-color: color-mix(in srgb, currentColor 35%, transparent);
+  box-shadow: none;
+  width: max(44px, 2.4rem);
+  height: max(44px, 2.4rem);
+}
+.lost-content {
+  margin-block: auto;
+  padding-block: 1rem calc(var(--nav-height) + 1.5rem);
+  padding-inline-start: clamp(0px, 30vw - 54svh, 12vw);
+  pointer-events: none;
+}
+.lost-content :is(h1, p, .actions) { width: fit-content; pointer-events: auto; }
+.lost-number {
+  width: min(29vw, 55svh, 29rem);
+}
+.lost h1 {
+  margin-top: clamp(1.4rem, 4svh, 2.8rem);
+  font-size: clamp(1.75rem, min(4.15vw, 8svh), 4rem);
+  line-height: 1.05;
+  font-weight: 740;
+  letter-spacing: -.055em;
+}
+.lost h1 span:last-child { color: var(--marker); }
+.lost-content p {
+  margin: .6rem 0 1.55rem;
+  font-size: clamp(1rem, 1.62vw, 1.12rem);
+  color: var(--text);
+}
+.lost .actions {
+  font-size: clamp(14px, 1.28vw, .94rem);
+  gap: .9em;
+}
+.lost .button {
+  font-size: inherit;
+  min-height: max(44px, 3.1em);
+  gap: .65em;
+  padding-inline: 1.14em;
+}
+.lost .button .pixel { width: 1.25em; height: 1.25em; }
+.lost .action-link { animation: none; }
+.lost-workspace {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  container-type: size;
+}
+/* Scale the monitor, cat button and tail together in the artwork's 1672 × 941 coordinates. */
+.lost-scene {
+  --unit: calc(100cqw / 1672);
+  --full-width: calc(100cqh * 1672 / 941);
+  --width: min(105cqw, var(--full-width));
+  container-type: inline-size;
+  position: absolute;
+  width: var(--width);
+  aspect-ratio: 1672 / 941;
+  right: min(0px, (100cqw - var(--width)) / 2);
+  bottom: 0;
+  background: linear-gradient(90deg, var(--wall), transparent 20%), var(--scene) center / cover;
+}
+.lost-terminal {
+  position: absolute;
+  left: calc(1080 * var(--unit));
+  top: calc(364 * var(--unit));
+  width: calc(290 * var(--unit));
+  padding: .4em .65em;
+  color: #b4ddff;
+  background: #0b1428;
+  border-top: 1px solid #314465;
+  font: 600 calc(16 * var(--unit))/1.24 var(--font-mono);
+}
+.lost-terminal strong {
+  display: block;
+  color: #ff9856;
+}
+.lost-terminal i {
+  display: inline-block;
+  height: .9em;
+  vertical-align: middle;
+  border-left: .55em solid;
+  animation: cursor-blink 1s step-end infinite;
+}
+.lost-cat {
+  position: absolute;
+  left: calc(936 * var(--unit));
+  top: calc(474 * var(--unit));
+  width: calc(536 * var(--unit));
+  height: calc(276 * var(--unit));
+  border-radius: 52% 48% 10% 14% / 40% 74% 26% 34%;
+}
+/* The 25-frame strip starts and ends curled. Frame 8 lifts just the tip. */
+.lost-tail {
+  position: absolute;
+  left: calc(164 * var(--unit));
+  top: calc(150 * var(--unit));
+  width: calc(368 * var(--unit));
+  height: calc(128 * var(--unit));
+  background: url("/images/keyboard-nap-tail.webp") left / 2500% 100% no-repeat;
+}
+[data-theme="light"] .lost-tail { filter: brightness(1.38) sepia(.15); }
+.lost-tail[data-flick] { animation: tail-flick 1.05s steps(24); }
+@keyframes tail-flick {
+  to { background-position-x: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lost-tail[data-flick="lifted"] { background-position-x: 33.333%; }
+}
+@media (max-aspect-ratio: 17/10), (max-width: 900px) {
+  .lost-scene { mask-image: linear-gradient(transparent, black 15%); }
+}
+@media (max-height: 675px), (max-width: 1100px) {
+  .lost { --nav-height: 4rem; }
+  .lost-header .brand svg { width: 2.75rem; height: auto; }
+  .lost-content { padding-block: 1rem 3rem; }
+  .lost h1 { margin-top: 1rem; }
+  .lost-content p { font-size: 1rem; margin: .4rem 0 1rem; }
+  .lost .actions { gap: .75em; }
+  .lost .button { padding-inline: .8em; gap: .5em; }
+}
+@media (max-width: 900px) {
+  .lost-scene {
+    --width: min(90cqw, var(--full-width));
+    background: linear-gradient(90deg, var(--wall) 33%, transparent 50%), var(--scene) center / cover;
+  }
+}
+@media (max-aspect-ratio: 11/10), (max-width: 560px) {
+  .lost { --desk-width: clamp(100vw, 91svh, 192vw); }
+  .lost-content {
+    text-align: center;
+    padding: 1rem 0 calc(var(--desk-width) * .55);
+  }
+  .lost-content :is(h1, p, .actions) { margin-inline: auto; }
+  .lost-number { margin-inline: auto; width: min(58vw, 33svh); }
+  .lost h1 { font-size: min(10vw, 3.4rem); margin-top: 1.25rem; }
+  .lost-content p { font-size: 1.06rem; margin-block: .45rem 1.3rem; }
+  .lost .actions { justify-content: center; }
+  .lost .button { padding-inline: clamp(.65rem, 5vw - .35rem, 1.1rem); }
+  .lost-scene {
+    width: var(--desk-width);
+    right: 0;
+    background: var(--scene) center / cover;
+    mask-image: linear-gradient(transparent 4%, black 21%);
+  }
+}
+@media (max-width: 560px) and (max-height: 700px) {
+  .lost-content { padding-top: .375rem; }
+  .lost h1 { margin-top: .8rem; }
+  .lost-content p { margin-block: .3rem 1rem; }
+}

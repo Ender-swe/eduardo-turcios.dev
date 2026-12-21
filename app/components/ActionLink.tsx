@@ -6,7 +6,7 @@ import { useState, type ComponentProps } from "react";
 import { Pixel } from "./Icons";
 
 type ActionLinkProps = ComponentProps<"a"> & {
-  icon: "folder" | "document" | "mail";
+  icon: "folder" | "document" | "mail" | "home";
   variant?: "primary" | "secondary";
 };
 

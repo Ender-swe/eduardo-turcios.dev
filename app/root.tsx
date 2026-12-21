@@ -19,6 +19,7 @@ import "./css/fonts.css";
 import { SoundToggle } from "~/components/SoundToggle";
 import { ThemeToggle } from "~/components/ThemeToggle";
 import { NavBar } from "~/components/NavBar";
+import { NotFound } from "~/components/NotFound";
 
 export const links: Route.LinksFunction = () => [
   { rel: "icon", href: "/et.svg", type: "image/svg+xml" },
@@ -110,17 +111,18 @@ export default function App() {
   );
 }
 
+// The static host serves the pre-rendered fallback only for missing URLs.
+export const HydrateFallback = NotFound;
+
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   let message = "Oops!";
   let details = "An unexpected error occurred.";
   let stack: string | undefined;
 
   if (isRouteErrorResponse(error)) {
-    message = error.status === 404 ? "404" : "Error";
-    details =
-      error.status === 404
-        ? "The requested page could not be found."
-        : error.statusText || details;
+    if (error.status === 404) return <NotFound />;
+    message = "Error";
+    details = error.statusText || details;
   } else if (import.meta.env.DEV && error && error instanceof Error) {
     details = error.message;
     stack = error.stack;

@@ -11,9 +11,20 @@ import { TechList } from "~/components/Projects";
 import { GitHubIcon, Pixel } from "~/components/Icons";
 import about from "../../ABOUT.md?raw";
 
-export function loader({ params }: Route.LoaderArgs) {
-  const project = projects.find(({ slug }) => slug === params.slug);
+function getProject(slug: string) {
+  const project = projects.find((item) => item.slug === slug);
   if (!project) throw new Response(null, { status: 404 });
+  return project;
+}
+
+// A static host has no loader data for project URLs served from 404.html.
+export function clientLoader({ params, serverLoader }: Route.ClientLoaderArgs) {
+  getProject(params.slug);
+  return serverLoader();
+}
+
+export function loader({ params }: Route.LoaderArgs) {
+  const project = getProject(params.slug);
   return {
     project,
     author: profile.name,

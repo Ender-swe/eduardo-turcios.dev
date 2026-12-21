@@ -43,7 +43,10 @@ jobs:
         working-directory: build/client
         run: |
           test -s index.html
+          test -s 404.html
           test -s _root.data
+          test -s images/rooftop-cat.webp
+          test -s images/rooftop-cat-day.webp
           test -s images/rooftop.webp
           test -s images/rooftop-day.webp
           test -s images/rooftop-flights.svg

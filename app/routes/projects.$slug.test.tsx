@@ -3,10 +3,10 @@
  * Unauthorized use, reproduction, or distribution of this file is strictly prohibited.
  */
 import { render, screen } from "@testing-library/react";
-import { describe, it, expect } from "vitest";
-import { createMemoryRouter, RouterProvider } from "react-router";
+import { describe, it, expect, vi } from "vitest";
+import { createMemoryRouter, RouterContextProvider, RouterProvider } from "react-router";
 import { projects } from "~/data/projects";
-import ProjectDetail, { loader } from "./projects.$slug";
+import ProjectDetail, { clientLoader, loader } from "./projects.$slug";
 import type { Route } from "./+types/projects.$slug";
 
 function loadProject(slug: string) {
@@ -28,6 +28,21 @@ function renderProject(slug: string) {
 describe("Project details", () => {
   it("returns a 404 for unknown slugs", () => {
     expect(() => loadProject("unknown")).toThrow(expect.objectContaining({ status: 404 }));
+  });
+
+  it("rejects missing static projects before requesting their data", () => {
+    const serverLoader = vi.fn();
+    const url = new URL("https://example.com/projects/unknown");
+    const args = {
+      params: { slug: "unknown" },
+      pattern: "/projects/:slug",
+      context: new RouterContextProvider(),
+      request: new Request(url),
+      url,
+      serverLoader,
+    };
+    expect(() => clientLoader(args)).toThrow(expect.objectContaining({ status: 404 }));
+    expect(serverLoader).not.toHaveBeenCalled();
   });
 
   it.each(projects)("renders $name with its highlights and all technologies", (project) => {
