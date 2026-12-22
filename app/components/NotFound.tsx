@@ -2,7 +2,7 @@
  * @copyright 2026 Eduardo Turcios. All rights reserved.
  * Unauthorized use, reproduction, or distribution of this file is strictly prohibited.
  */
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { ActionLink } from './ActionLink';
 import { Monogram } from './Icons';
 import { SoundToggle } from './SoundToggle';
@@ -37,8 +37,15 @@ function Pixel404() {
 
 function NightShift() {
   const [pets, setPets] = useState(0);
-  // Restart the animation on every press. Reduced motion alternates two still poses.
+  const tail = useRef<HTMLSpanElement>(null);
+  // Reduced motion alternates two still poses.
   const pose = pets % 2 ? 'lifted' : 'curled';
+
+  function petCat() {
+    if (tail.current?.getAnimations?.().length) return;
+    setPets((count) => count + 1);
+  }
+
   return (
     <div className='lost-scene'>
       <div className='lost-terminal' aria-hidden='true'>
@@ -54,10 +61,11 @@ function NightShift() {
         aria-label='Pet the cat'
         aria-description='A tabby sleeps on the keyboard, his tail curled beneath his whiskers.'
         title='Pet the cat'
-        onClick={() => setPets((count) => count + 1)}
+        onClick={petCat}
       >
         <span
           key={pets}
+          ref={tail}
           className='lost-tail'
           data-flick={pets ? pose : undefined}
           aria-hidden='true'

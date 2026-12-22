@@ -24,7 +24,7 @@ describe('Missing pages', () => {
     expect(document.querySelector('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
   });
 
-  it('replays the tail twitch each time the cat is petted', () => {
+  it('ignores repeated clicks until the tail twitch finishes', () => {
     renderError(404, 'Not Found');
     expect(screen.getByText('The cat pushed to production.')).toBeVisible();
     const cat = screen.getByRole('button', { name: 'Pet the cat' });
@@ -33,6 +33,12 @@ describe('Missing pages', () => {
     fireEvent.click(cat);
     const tail = cat.querySelector('[data-flick]');
     expect(tail).toHaveAttribute('data-flick', 'lifted');
+    const animations = [{ playState: 'running' }];
+    Object.assign(tail!, { getAnimations: () => animations });
+    fireEvent.click(cat);
+    fireEvent.click(cat);
+    expect(cat.querySelector('[data-flick]')).toBe(tail);
+    animations.pop();
     fireEvent.click(cat);
     expect(tail).not.toBeInTheDocument();
     expect(cat.querySelector('[data-flick]')).toHaveAttribute('data-flick', 'curled');
