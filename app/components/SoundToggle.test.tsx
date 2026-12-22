@@ -60,9 +60,15 @@ function mockAudio(state: 'running' | 'suspended') {
   return context;
 }
 
-it('starts music immediately when autoplay is allowed', () => {
+it('stays silent until the sound button is clicked even when autoplay is allowed', () => {
   const context = mockAudio('running');
   render(<SoundToggle />);
+  const button = screen.getByRole('button', { name: 'Sound off' });
+  expect(button).toHaveAttribute('aria-pressed', 'false');
+  fireEvent.click(document.body);
+  expect(context.createOscillator).not.toHaveBeenCalled();
+
+  fireEvent.click(button);
   expect(context.createOscillator).toHaveBeenCalled();
   expect(screen.getByRole('button', { name: 'Sound on' })).toHaveAttribute('aria-pressed', 'true');
 });
@@ -71,7 +77,8 @@ it('repeats the opening after 16 bars and stops scheduling when muted', () => {
   vi.useFakeTimers();
   const context = mockAudio('running');
   render(<SoundToggle />);
-  const button = screen.getByRole('button', { name: 'Sound on' });
+  const button = screen.getByRole('button', { name: 'Sound off' });
+  fireEvent.click(button);
   const opening = context.notes.slice();
   const loopSeconds = 16 * 4 * (60 / 88);
   for (let second = 1; second <= loopSeconds; second++) {
@@ -93,10 +100,12 @@ it('repeats the opening after 16 bars and stops scheduling when muted', () => {
   expect(context.close).toHaveBeenCalledOnce();
 });
 
-it('retries blocked playback on the first sound click and respects mute', () => {
+it('retries blocked playback on a second sound click and respects mute', () => {
   const context = mockAudio('suspended');
   render(<SoundToggle />);
-  const button = screen.getByRole('button', { name: 'Play sound' });
+  const button = screen.getByRole('button', { name: 'Sound off' });
+  fireEvent.click(button);
+  expect(button).toHaveTextContent('Play sound');
   expect(button).toHaveAttribute('aria-pressed', 'false');
   expect(context.resume).toHaveBeenCalledOnce();
   fireEvent.click(button);
@@ -119,6 +128,9 @@ it('retries blocked playback on the first sound click and respects mute', () => 
 it('retries on page interactions while autoplay is blocked', () => {
   const context = mockAudio('suspended');
   render(<SoundToggle />);
+  fireEvent.keyDown(document.body, { key: 'Enter' });
+  expect(context.resume).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole('button', { name: 'Sound off' }));
   fireEvent.pointerDown(document.body);
   fireEvent.touchEnd(document.body);
   fireEvent.click(document.body);

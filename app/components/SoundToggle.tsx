@@ -3,7 +3,7 @@ import { playLetDown } from '~/lib/letDown';
 
 export function SoundToggle() {
   const audio = useRef<AudioContext | null>(null);
-  const [enabled, setEnabled] = useState(true);
+  const [enabled, setEnabled] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [supported, setSupported] = useState(true);
 
